@@ -11,6 +11,7 @@ import { api } from './lib/http.js';
 import { clusterStatus } from './services/status.js';
 import { authRouter } from './routes/auth.js';
 import { vehiclesRouter, searchRouter } from './routes/vehicles.js';
+import { cartRouter } from './routes/cart.js';
 import { startBackgroundJobs } from './services/jobs.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -21,6 +22,7 @@ app.get('/api/status', api(async () => clusterStatus()));
 app.use('/api/auth', authRouter);
 app.use('/api/vehicles', vehiclesRouter);
 app.use('/api/search', searchRouter);
+app.use('/api/cart', cartRouter);
 
 app.use('/api', (req, res) => res.status(404).json({ error: `No API route ${req.method} ${req.originalUrl}` }));
 app.use(express.static(path.join(here, '..', 'public')));
