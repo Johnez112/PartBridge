@@ -5,7 +5,7 @@ import { Router } from 'express';
 import { REGION_CODES } from '../config.js';
 import { api } from '../lib/http.js';
 import { requireAuth } from '../lib/auth.js';
-import { regionsOverview, regionDetail, publishCatalog, auditLog, lockedStock } from '../services/admin.js';
+import { regionsOverview, regionDetail, publishCatalog, auditLog, lockedStock, promoteReplica } from '../services/admin.js';
 import { listInDoubt, recoverInDoubt } from '../services/twopc.js';
 import { audit } from '../services/audit.js';
 
@@ -15,6 +15,8 @@ adminRouter.use(requireAuth('admin'));
 adminRouter.get('/regions', api(async () => regionsOverview()));
 
 adminRouter.get('/regions/:code', api(async (req) => regionDetail(req.user, String(req.params.code).toUpperCase(), req.query.from)));
+
+adminRouter.post('/regions/:code/promote', api(async (req) => promoteReplica(req.user, String(req.params.code).toUpperCase())));
 
 adminRouter.post('/catalog/publish', api(async (req) => publishCatalog(req.user, req.body?.note)));
 

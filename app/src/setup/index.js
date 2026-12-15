@@ -13,7 +13,17 @@ import { NODES, REGION_CODES, CATALOG_FROM_REGIONS, CATALOG_REPL_PASSWORD, DB_NA
 import { nodeQuery, closeAll } from '../db/router.js';
 import { generateAll, seedCatalog, seedRegion } from '../seed/index.js';
 
+/**
+ * Prints a setup log line.
+ * @param {...*} args values to print
+ * @returns {void}
+ */
 const log = (...args) => console.log('[setup]', ...args);
+/**
+ * Waits for the given time.
+ * @param {number} ms milliseconds
+ * @returns {Promise<void>} resolves after the delay
+ */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -105,6 +115,10 @@ async function main() {
   for (const region of REGION_CODES) await enableSyncReplication(region);
 
   let generated = null;
+  /**
+   * Generates the mock data once (lazily, only if something needs seeding).
+   * @returns {object} generated data
+   */
   const generate = () => {
     if (!generated) {
       log('generating mock data (seeded PRNG)');

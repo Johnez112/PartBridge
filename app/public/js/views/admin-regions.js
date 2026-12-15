@@ -54,6 +54,22 @@ export async function adminRegionsView(main) {
   };
 
   /**
+   * Promotes the viewed region's replica after a confirmation (refused by the server
+   * while the primary is still reachable).
+   * @returns {Promise<void>}
+   */
+  const promote = async () => {
+    if (!confirm(`Promote ${current.toLowerCase()}-replica to primary? Only do this when ${current.toLowerCase()}-primary is down.`)) return;
+    try {
+      const out = await api('POST', `/api/admin/regions/${current}/promote`);
+      toast(`${out.promoted} is now the primary of ${out.region}`);
+      await refresh();
+    } catch (err) {
+      toast(err.message, true);
+    }
+  };
+
+  /**
    * Renders the region selector with health dots.
    * @returns {void}
    */
@@ -141,6 +157,9 @@ export async function adminRegionsView(main) {
         h('div', { class: 'kv' }, h('span', {}, 'Version'), h('span', {}, c.version ?? '–')),
         h('div', { class: 'kv' }, h('span', {}, 'Published to'), h('span', {}, `${c.regionsUpToDate} / 4 regions`)),
         note, h('div', { style: 'height:.5rem' }), pub),
+      h('section', { class: 'card' }, h('h2', {}, 'Health monitor'),
+        (overview.events || []).length === 0 ? h('p', { class: 'muted small' }, 'No events. Nodes are probed every 3 s; a replica down for more than 10 s switches its primary to asynchronous mode.')
+          : overview.events.map((e) => h('div', { class: 'small', style: 'margin:.35rem 0' }, h('span', { class: `rg ${e.region}` }, e.region), ` ${when(e.at)} ${e.message}`))),
     );
   };
 
@@ -180,6 +199,7 @@ export async function adminRegionsView(main) {
   main.replaceChildren(
     h('div', { class: 'page-head' }, h('h1', {}, 'Region overview'),
       h('div', {}, h('div', { class: 'muted small' }, 'Viewing database'), seg), h('span', { class: 'spacer' }),
+      h('button', { class: 'btn ghost', onclick: promote }, 'Promote replica…'),
       h('button', { class: 'btn ghost', onclick: refresh }, 'Refresh')),
     cards,
     h('div', { class: 'admin-layout' }, ordersCard, side),

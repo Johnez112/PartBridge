@@ -15,6 +15,7 @@ import { cartRouter } from './routes/cart.js';
 import { checkoutRouter, ordersRouter } from './routes/orders.js';
 import { adminRouter } from './routes/admin.js';
 import { sellerRouter } from './routes/seller.js';
+import { startHealthMonitor } from './services/health.js';
 import { startBackgroundJobs } from './services/jobs.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -43,6 +44,7 @@ async function main() {
   const writers = await detectWriters();
   console.log('[app] writers:', writers);
   startBackgroundJobs();
+  startHealthMonitor();
   app.listen(PORT, () => console.log(`[app] PartBridge listening on http://localhost:${PORT}`));
 }
 

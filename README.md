@@ -52,6 +52,36 @@ curl http://localhost:3000/api/status
 
 Expected: `fi_replica | streaming | sync` in every region and the same part count in every region.
 
+## Demos and failure tests (Part 1 requirements R1–R8)
+
+Every API response contains a `trace`; the **Database activity** panel at the bottom of every page shows which
+region, node (primary / replica) and role served each step, including every `PREPARE TRANSACTION` and
+`COMMIT PREPARED` of a cross-region order.
+
+| Test | How | Expected |
+| --- | --- | --- |
+| Replication | `docker compose exec fi-primary psql -U postgres -d partbridge -c "SELECT application_name, sync_state FROM pg_stat_replication"` | `fi_replica`, `sync` |
+| Catalog copy (R1) | Admin → Regions → *Publish catalogue update* | new version in all 4 regions within seconds |
+| Listing change (R2) | Seller → Products → *Edit* price, buyer searches | new price visible immediately (`remote_apply`) |
+| Double sale (R3) | `docker compose exec app node scripts/race-demo.js` | one buyer gets the gearbox, the other gets "already sold" |
+| Cross-region order (R8) | Workshop: search `ABC-123`, add the Polish gearbox + Finnish parts, *Place order* | 2PC across FI and PL; seller order + payout appear in PL |
+| Replica down (R4) | `docker compose stop fi-replica` | reads fall back to `fi-primary`; after ~10 s the primary switches to asynchronous mode (Admin → Health monitor); `docker compose start fi-replica` restores sync |
+| Primary down (R4) | `docker compose stop fi-primary`, then Admin → *Promote replica…* (FI) | search keeps working; writes resume on `fi-replica` after promotion. Promotion is refused while the primary answers (split brain) |
+| Region down (R5) | `docker compose stop no-primary no-replica` | search returns 3/4 regions with a warning; other regions work normally |
+| Catalog down | `docker compose stop catalog-db` | search still works from the regional copies |
+| Registry down | `docker compose stop vehicle-registry` | the buyer chooses make and model manually |
+| Coordinator crash (R8) | Cart → *Demo: simulate a failure* → "Coordinator crashes after PREPARE" | Admin shows the in-doubt transaction and its locked stock; *Run recovery* (or the automatic job after 60 s) rolls it back |
+| Personal data (R6) | Admin opens a region | no buyer names; the switch is in Admin → Audit log |
+| RLS | Seller edits another seller's listing id (`PATCH /api/seller/listings/:id`) | 0 rows → HTTP 404 |
+
+Fault injection (`X-Fault` header: `stop-after-prepare`, `stop-after-decision`, `fail-in-<REGION>`) is accepted only when
+`ALLOW_FAULT_INJECTION=true` (the default in `docker-compose.yml` for the demo).
+
+After a promotion the old primary is stale. Reset the whole system with `docker compose down -v` and
+`docker compose up --build` before the next demo.
+
+JSDoc coverage check (every function has a description, `@param` and `@returns`): `node app/scripts/check-jsdoc.js`.
+
 ## Demo accounts
 
 All passwords: `demo1234`.

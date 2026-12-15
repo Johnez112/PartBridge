@@ -27,6 +27,12 @@ export async function sellerImportView(main) {
    */
   const renderSteps = () => {
     const at = published ? 3 : result ? 2 : 1;
+    /**
+     * Builds one step of the indicator.
+     * @param {number} n step number
+     * @param {string} label step name
+     * @returns {HTMLElement} step element
+     */
     const step = (n, label) => h('span', { class: at > n || published ? 'done' : at === n ? 'on' : '' }, h('span', { class: 'n' }, at > n || published ? '✓' : n), ` ${label}`);
     steps.replaceChildren(step(1, 'Upload file'), h('span', { class: 'sep' }), step(2, 'Check data'), h('span', { class: 'sep' }), step(3, 'Publish'));
   };

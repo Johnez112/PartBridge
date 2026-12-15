@@ -5,7 +5,8 @@
  * cannot read personal data (no buyer_private, no ship_to_* columns).
  */
 import { REGIONS, REGION_CODES } from '../config.js';
-import { nodeQuery, nodeTx, readTx, writerOf, readerOf, routerState, catalogTx } from '../db/router.js';
+import { nodeQuery, nodeTx, readTx, writerOf, readerOf, routerState, catalogTx, setWriter } from '../db/router.js';
+import { healthEvents } from './health.js';
 import { HttpError } from '../lib/http.js';
 import { audit } from './audit.js';
 
@@ -124,7 +125,7 @@ export async function regionsOverview() {
   }));
   const catalog = await catalogPromise;
   const upToDate = regions.filter((r) => catalog.version && r.catalogVersion === catalog.version).length;
-  return { regions, catalog: { ...catalog, regionsUpToDate: upToDate }, router: routerState().writers };
+  return { regions, catalog: { ...catalog, regionsUpToDate: upToDate }, router: routerState().writers, events: healthEvents().slice(0, 15) };
 }
 
 /**
@@ -257,4 +258,31 @@ export async function lockedStock(region) {
         WHERE p.gid LIKE 'pb:%'`);
     return rows;
   }, { dbRole: 'admin' });
+}
+
+/**
+ * Manual failover (Part 1 section 12.1): promotes a region's replica to primary with
+ * pg_promote(). Refused while the primary still answers, to avoid split brain. After the
+ * promotion the new primary has no standby, so synchronous_standby_names is cleared, and
+ * the router sends the region's writes to it.
+ * @param {object} user token payload (admin)
+ * @param {string} region region code
+ * @returns {Promise<object>} {region, promoted, writer}
+ */
+export async function promoteReplica(user, region) {
+  if (!REGIONS[region]) throw new HttpError(404, 'Unknown region');
+  const lc = region.toLowerCase();
+  const primary = `${lc}-primary`;
+  const replica = `${lc}-replica`;
+  if (writerOf(region) === replica) throw new HttpError(409, `${replica} has already been promoted`);
+  const primaryAlive = await nodeQuery(primary, 'SELECT 1', [], { label: `probe ${primary}`, timeoutMs: 2000 }).then(() => true).catch(() => false);
+  if (primaryAlive) {
+    throw new HttpError(409, `${primary} is still reachable. Promotion refused to avoid two primaries (split brain). Stop the primary first.`);
+  }
+  await nodeQuery(replica, 'SELECT pg_promote(true, 30)', [], { label: `pg_promote() on ${replica}`, timeoutMs: 35000 });
+  await nodeQuery(replica, "ALTER SYSTEM SET synchronous_standby_names = ''", [], { label: 'clear synchronous_standby_names', timeoutMs: 3000 });
+  await nodeQuery(replica, 'SELECT pg_reload_conf()', [], { timeoutMs: 3000 });
+  setWriter(region, replica);
+  await audit(region, user, 'admin.promote_replica', { region, newPrimary: replica, oldPrimary: primary }).catch(() => {});
+  return { region, promoted: replica, writer: replica };
 }

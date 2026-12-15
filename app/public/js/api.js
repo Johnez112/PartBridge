@@ -96,6 +96,11 @@ export function h(tag, attrs = {}, ...children) {
     else if (v === true) el.setAttribute(k, '');
     else el.setAttribute(k, v);
   }
+  /**
+   * Appends one child (recursing into arrays, skipping empty values).
+   * @param {*} c child
+   * @returns {void}
+   */
   const add = (c) => {
     if (c === null || c === undefined || c === false) return;
     if (Array.isArray(c)) c.forEach(add);

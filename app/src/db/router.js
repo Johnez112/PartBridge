@@ -145,7 +145,9 @@ export function setWriter(region, nodeName) {
 export async function detectWriters() {
   await Promise.all(REGION_CODES.map(async (region) => {
     const lc = region.toLowerCase();
-    for (const nodeName of [`${lc}-primary`, `${lc}-replica`]) {
+    // Check the replica first: if it is not in recovery it has been promoted, and it stays
+    // the writer even if the old primary is running again (avoids split brain).
+    for (const nodeName of [`${lc}-replica`, `${lc}-primary`]) {
       try {
         const { rows } = await getPool(nodeName, 'admin').query('SELECT pg_is_in_recovery() AS r');
         markNode(nodeName, true);
@@ -334,8 +336,8 @@ export async function readTx(region, ctx, label, fn, opts = {}) {
   if (opts.preferWriter || mustReadWriter(ctx, region)) {
     return nodeTx(writer, ctx, label, fn, { ...opts, note: 'read-your-writes: reading the writer' });
   }
-  if (nodeState[reader].up === false && nodeState[reader].downSince && Date.now() - nodeState[reader].downSince < 3000) {
-    // Known down very recently: skip straight to the writer instead of waiting for a timeout.
+  if (nodeState[reader].up === false) {
+    // Known to be down (router or health monitor): go straight to the writer.
     return nodeTx(writer, ctx, label, fn, { ...opts, note: `${reader} down, read from ${writer}` });
   }
   try {

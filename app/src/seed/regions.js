@@ -71,6 +71,11 @@ export function buildRegions(data, catalog, rng, opts) {
   const regions = Object.fromEntries(REGION_CODES.map((r) => [r, Object.fromEntries(TABLES.map((t) => [t, []]))]));
   const nextSeq = Object.fromEntries(REGION_CODES.map((r) => [r, 0]));
   const usedEmails = new Set();
+  /**
+   * Returns the time d days before the seed time.
+   * @param {number} d days
+   * @returns {Date} timestamp
+   */
   const daysAgo = (d) => new Date(now.getTime() - d * DAY);
 
   /**
@@ -479,6 +484,10 @@ export function buildRegions(data, catalog, rng, opts) {
 
   // ------------------------------------------------------------ reviews
   const texts = data.reviews.texts;
+  /**
+   * Picks a star rating (mostly 4–5 stars).
+   * @returns {number} stars 1–5
+   */
   const starOf = () => rng.weighted([5, 4, 3, 2, 1], (s) => ({ 5: 50, 4: 30, 3: 12, 2: 5, 1: 3 }[s]));
   const allSellers = sellers.filter((s) => s.listings.length > 0);
   for (let i = 0; i < opts.reviews; i += 1) {
