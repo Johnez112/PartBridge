@@ -110,6 +110,7 @@ export async function searchView(main) {
     results.replaceChildren(h('div', { class: 'empty' }, 'Searching four regions…'));
     try {
       state.result = await api('GET', `/api/search?${p}`);
+      state.countries = null; // new result: every seller country selected again
     } catch (err) {
       state.result = null;
       toast(err.message, true);
@@ -153,7 +154,7 @@ export async function searchView(main) {
   const renderFilters = () => {
     const f = state.result?.facets || { condition: {}, delivery: {}, countries: {} };
     const countries = Object.keys(f.countries || {}).sort();
-    if (!state.countries || [...state.countries].some((c) => !countries.includes(c))) state.countries = new Set(countries);
+    if (!state.countries) state.countries = new Set(countries);
     /**
      * Builds one checkbox row.
      * @param {string} label text

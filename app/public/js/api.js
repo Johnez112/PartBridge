@@ -4,6 +4,17 @@
  * Database activity panel.
  */
 
+const nativeReplaceChildren = Element.prototype.replaceChildren;
+/**
+ * replaceChildren that, like h(), skips null/undefined/false and flattens arrays, so
+ * views can write `cond && h(...)` as a child.
+ * @param {...*} nodes children
+ * @returns {void}
+ */
+Element.prototype.replaceChildren = function replaceChildren(...nodes) {
+  nativeReplaceChildren.apply(this, nodes.flat(Infinity).filter((n) => n !== null && n !== undefined && n !== false));
+};
+
 const listeners = new Set();
 export const session = JSON.parse(localStorage.getItem('pb.session') || 'null') || { token: null, user: null };
 

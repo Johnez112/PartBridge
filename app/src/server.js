@@ -32,7 +32,8 @@ app.use('/api/seller', sellerRouter);
 app.use('/api/admin', adminRouter);
 
 app.use('/api', (req, res) => res.status(404).json({ error: `No API route ${req.method} ${req.originalUrl}` }));
-app.use(express.static(path.join(here, '..', 'public')));
+// no-cache: the browser revalidates the ES modules on every load (no stale UI after a rebuild).
+app.use(express.static(path.join(here, '..', 'public'), { setHeaders: (res) => res.set('Cache-Control', 'no-cache') }));
 
 /**
  * Starts the HTTP server after detecting which node is the writer in each region.
