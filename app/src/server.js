@@ -1,6 +1,6 @@
 /**
- * PartBridge application server: Express API, regional router, static frontend.
- * Phase 1: status endpoint that shows replication and catalog state of every region.
+ * PartBridge application server: Express API, regional router, 2PC coordinator and the
+ * static single-page frontend.
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,13 +9,20 @@ import { PORT } from './config.js';
 import { detectWriters } from './db/router.js';
 import { api } from './lib/http.js';
 import { clusterStatus } from './services/status.js';
+import { authRouter } from './routes/auth.js';
+import { vehiclesRouter, searchRouter } from './routes/vehicles.js';
+import { startBackgroundJobs } from './services/jobs.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-app.use(express.json({ limit: '5mb' }));
+app.use(express.json({ limit: '10mb' }));
 
 app.get('/api/status', api(async () => clusterStatus()));
+app.use('/api/auth', authRouter);
+app.use('/api/vehicles', vehiclesRouter);
+app.use('/api/search', searchRouter);
 
+app.use('/api', (req, res) => res.status(404).json({ error: `No API route ${req.method} ${req.originalUrl}` }));
 app.use(express.static(path.join(here, '..', 'public')));
 
 /**
@@ -25,6 +32,7 @@ app.use(express.static(path.join(here, '..', 'public')));
 async function main() {
   const writers = await detectWriters();
   console.log('[app] writers:', writers);
+  startBackgroundJobs();
   app.listen(PORT, () => console.log(`[app] PartBridge listening on http://localhost:${PORT}`));
 }
 
