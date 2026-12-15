@@ -7,7 +7,7 @@ with four regional PostgreSQL clusters (primary + synchronous streaming replica)
 to every region with logical replication, and a Node.js application that routes queries to regions and
 coordinates cross-region orders with two-phase commit.
 
-> Status: phase 1 (databases, replication, mock data). Scenarios follow in phase 2.
+> Status: phase 2 (scenarios and web UI). Failure handling and polish follow in phase 3.
 
 ## Quick start
 
