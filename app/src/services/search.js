@@ -7,7 +7,7 @@
  * 3. Prices are converted to the buyer's currency with the replicated fx_rate table.
  */
 import { REGION_CODES } from '../config.js';
-import { readTx, withTimeout, addTrace } from '../db/router.js';
+import { readTx, withTimeout, addTrace, regionKnownDown } from '../db/router.js';
 import { normalizeOe } from '../lib/oe.js';
 import { convert } from '../lib/money.js';
 import { deliveryDays } from '../lib/shipping.js';
@@ -87,6 +87,12 @@ export async function searchParts(user, ctx, params) {
 
   const settled = partIds.length === 0 ? [] : await Promise.allSettled(REGION_CODES.map((r) => {
     const started = performance.now();
+    if (regionKnownDown(r)) {
+      // The health monitor already knows both nodes are down: answer at once without
+      // waiting for the 2 s timeout (the other regions' results are not delayed).
+      addTrace({ region: r, node: '-', role: '-', op: 'listings', ms: 0, note: 'region known down (health monitor), skipped', error: true });
+      return Promise.reject(new Error(`region ${r} is down`));
+    }
     return withTimeout(regionListings(r, ctx, partIds), REGION_TIMEOUT_MS, `region ${r} did not answer within ${REGION_TIMEOUT_MS} ms`)
       .then((rows) => ({ rows, ms: Math.round(performance.now() - started) }))
       .catch((err) => {

@@ -108,6 +108,17 @@ export function routerState() {
 }
 
 /**
+ * Tells whether both nodes of a region are known to be unreachable (router or health
+ * monitor saw them fail and nothing has answered since).
+ * @param {string} region region code
+ * @returns {boolean} true when the whole region is down
+ */
+export function regionKnownDown(region) {
+  const lc = region.toLowerCase();
+  return nodeState[`${lc}-primary`].up === false && nodeState[`${lc}-replica`].up === false;
+}
+
+/**
  * Returns the node that currently accepts writes in a region.
  * @param {string} region region code
  * @returns {string} node name
