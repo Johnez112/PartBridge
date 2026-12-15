@@ -43,7 +43,9 @@ export async function addToCart(user, listingId, quantity) {
         WHERE st.listing_id = $1
         ORDER BY st.warehouse_id
         FOR UPDATE OF st`, [listingId]);
-    if (stock.length === 0 || stock[0].status !== 'active') throw new HttpError(404, 'This listing is no longer available');
+    if (stock.length === 0) throw new HttpError(404, 'This listing is no longer available');
+    if (stock[0].status === 'sold_out' || stock[0].quantity === 0) throw new HttpError(409, `${stock[0].title} is already sold`, { code: 'sold' });
+    if (stock[0].status !== 'active') throw new HttpError(404, 'This listing is no longer available');
     const { rows: [{ others }] } = await c.query(
       `SELECT COALESCE(sum(quantity), 0)::int AS others FROM reservation
         WHERE listing_id = $1 AND expires_at > now() AND buyer_id <> $2`, [listingId, user.buyerId]);

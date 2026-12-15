@@ -425,3 +425,126 @@ export async function closeAll() {
   await Promise.all([...pools.values()].map((p) => p.end().catch(() => {})));
   pools.clear();
 }
+
+// ------------------------------------------------------------------ two-phase commit branches
+
+const GID_PATTERN = /^pb:[A-Z]{2}:\d+:[A-Z]{2}$/;
+
+/**
+ * Opens a 2PC branch: a transaction on a region's writer that is left open until the
+ * coordinator calls prepare() (PREPARE TRANSACTION) or rollback().
+ * @param {string} region participant region
+ * @param {object} ctx RLS context (normally role 'system')
+ * @param {string} label description for the trace
+ * @param {object} [opts] {syncCommit, lockTimeout}
+ * @returns {Promise<object>} {client, region, nodeName, step(label, fn), prepare(gid), rollback()}
+ */
+export async function openBranch(region, ctx, label, opts = {}) {
+  const nodeName = writerOf(region);
+  const node = NODES[nodeName];
+  const started = performance.now();
+  let client;
+  try {
+    client = await getPool(nodeName, 'app').connect();
+    await client.query('BEGIN');
+    await client.query(contextQuery(ctx));
+    if (opts.syncCommit) {
+      if (!SYNC_COMMIT_LEVELS.has(opts.syncCommit)) throw new Error(`bad synchronous_commit ${opts.syncCommit}`);
+      await client.query(`SET LOCAL synchronous_commit = ${opts.syncCommit}`);
+    }
+    if (opts.lockTimeout) await client.query(`SET LOCAL lock_timeout = '${Number(opts.lockTimeout)}ms'`);
+  } catch (err) {
+    if (client) client.release(true);
+    if (isConnectionError(err) || !client) {
+      markNode(nodeName, false, err);
+      err.nodeUnreachable = true;
+    }
+    addTrace({ region, node: nodeName, role: roleLabel(nodeName), op: `BEGIN ${label}`, ms: Math.round(performance.now() - started), note: `error: ${err.message}`, error: true });
+    throw err;
+  }
+  markNode(nodeName, true);
+  addTrace({ region, node: nodeName, role: roleLabel(nodeName), op: `BEGIN ${label}`, ms: Math.round(performance.now() - started), note: opts.lockTimeout ? `lock_timeout=${opts.lockTimeout}ms` : undefined });
+  let finished = false;
+
+  return {
+    client,
+    region,
+    nodeName,
+    /**
+     * Runs one step inside the branch and records it in the trace.
+     * @param {string} stepLabel description
+     * @param {Function} fn async (client) => result
+     * @returns {Promise<*>} fn's result
+     */
+    async step(stepLabel, fn) {
+      const t = performance.now();
+      try {
+        const out = await fn(client);
+        addTrace({ region, node: nodeName, role: roleLabel(nodeName), op: stepLabel, ms: Math.round(performance.now() - t) });
+        return out;
+      } catch (err) {
+        addTrace({ region, node: nodeName, role: roleLabel(nodeName), op: stepLabel, ms: Math.round(performance.now() - t), note: `error: ${err.message}`, error: true });
+        throw err;
+      }
+    },
+    /**
+     * Ends the branch with PREPARE TRANSACTION. The prepared transaction survives the
+     * connection, so the connection goes back to the pool.
+     * @param {string} gid global transaction id 'pb:<coord>:<txid>:<participant>'
+     * @returns {Promise<void>}
+     */
+    async prepare(gid) {
+      if (!GID_PATTERN.test(gid)) throw new Error(`invalid gid ${gid}`);
+      const t = performance.now();
+      try {
+        // PREPARE TRANSACTION takes no parameters; the gid is built by server code only.
+        await client.query(`PREPARE TRANSACTION '${gid}'`);
+        finished = true;
+        client.release();
+        addTrace({ region, node: nodeName, role: roleLabel(nodeName), op: `PREPARE TRANSACTION '${gid}'`, ms: Math.round(performance.now() - t), note: 'vote: yes', twopc: 'prepare' });
+      } catch (err) {
+        finished = true;
+        client.release(isConnectionError(err));
+        addTrace({ region, node: nodeName, role: roleLabel(nodeName), op: `PREPARE TRANSACTION '${gid}'`, ms: Math.round(performance.now() - t), note: `vote: no (${err.message})`, error: true });
+        throw err;
+      }
+    },
+    /**
+     * Rolls back the branch if it has not been prepared yet.
+     * @returns {Promise<void>}
+     */
+    async rollback() {
+      if (finished) return;
+      finished = true;
+      let broken = false;
+      try { await client.query('ROLLBACK'); } catch { broken = true; }
+      client.release(broken);
+      addTrace({ region, node: nodeName, role: roleLabel(nodeName), op: 'ROLLBACK (branch not prepared)', ms: 0 });
+    },
+  };
+}
+
+/**
+ * Finishes a prepared transaction with COMMIT PREPARED or ROLLBACK PREPARED on the
+ * region's writer. Must run as pb_app, the role that prepared it.
+ * @param {string} region participant region
+ * @param {string} gid global transaction id
+ * @param {boolean} commit true = COMMIT PREPARED, false = ROLLBACK PREPARED
+ * @param {string} [note] extra trace note
+ * @returns {Promise<void>}
+ */
+export async function finishPrepared(region, gid, commit, note) {
+  if (!GID_PATTERN.test(gid)) throw new Error(`invalid gid ${gid}`);
+  const nodeName = writerOf(region);
+  const started = performance.now();
+  const op = `${commit ? 'COMMIT' : 'ROLLBACK'} PREPARED '${gid}'`;
+  try {
+    await getPool(nodeName, 'app').query(op);
+    markNode(nodeName, true);
+    addTrace({ region, node: nodeName, role: roleLabel(nodeName), op, ms: Math.round(performance.now() - started), note, twopc: commit ? 'commit' : 'rollback' });
+  } catch (err) {
+    if (isConnectionError(err)) markNode(nodeName, false, err);
+    addTrace({ region, node: nodeName, role: roleLabel(nodeName), op, ms: Math.round(performance.now() - started), note: `error: ${err.message}`, error: true });
+    throw err;
+  }
+}
