@@ -1,0 +1,241 @@
+# PartBridge Part 2 prototype: 9 PostgreSQL servers (catalog master + 4 regions x primary/replica),
+# a mock vehicle registry, a one-shot setup container and the Express application.
+# Start everything with:  docker compose up --build
+# Reset everything with:  docker compose down -v
+
+x-db-env: &db-env
+  POSTGRES_DB: partbridge
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+  REPLICATOR_PASSWORD: ${REPLICATOR_PASSWORD:-replicator_pw}
+  CATALOG_REPL_PASSWORD: ${CATALOG_REPL_PASSWORD:-catalog_repl_pw}
+  PB_APP_PASSWORD: ${PB_APP_PASSWORD:-pb_app_pw}
+  PB_ADMIN_PASSWORD: ${PB_ADMIN_PASSWORD:-pb_admin_pw}
+
+x-healthcheck: &db-healthcheck
+  # -h 127.0.0.1: during init the temporary server only listens on the unix socket.
+  test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d partbridge"]
+  interval: 2s
+  timeout: 3s
+  retries: 90
+
+x-primary: &primary
+  image: postgres:16
+  command:
+    - postgres
+    - -c
+    - max_connections=200
+    - -c
+    - max_prepared_transactions=64
+    - -c
+    - max_wal_senders=10
+    - -c
+    - max_replication_slots=10
+    - -c
+    - wal_keep_size=256MB
+    - -c
+    - hot_standby=on
+  healthcheck: *db-healthcheck
+  restart: unless-stopped
+
+x-replica: &replica
+  image: postgres:16
+  entrypoint: ["/bin/bash", "/pb/replica-entrypoint.sh"]
+  healthcheck: *db-healthcheck
+  restart: unless-stopped
+
+x-app-env: &app-env
+  PGPASSWORD_POSTGRES: ${POSTGRES_PASSWORD:-postgres}
+  PB_APP_PASSWORD: ${PB_APP_PASSWORD:-pb_app_pw}
+  PB_ADMIN_PASSWORD: ${PB_ADMIN_PASSWORD:-pb_admin_pw}
+  CATALOG_REPL_PASSWORD: ${CATALOG_REPL_PASSWORD:-catalog_repl_pw}
+  NODE_CATALOG: catalog-db:5432
+  NODE_FI_PRIMARY: fi-primary:5432
+  NODE_FI_REPLICA: fi-replica:5432
+  NODE_SE_PRIMARY: se-primary:5432
+  NODE_SE_REPLICA: se-replica:5432
+  NODE_NO_PRIMARY: no-primary:5432
+  NODE_NO_REPLICA: no-replica:5432
+  NODE_PL_PRIMARY: pl-primary:5432
+  NODE_PL_REPLICA: pl-replica:5432
+  REGISTRY_URL: http://vehicle-registry:4100
+
+x-app-build: &app-build
+  context: .
+  dockerfile: app/Dockerfile
+
+services:
+  catalog-db:
+    image: postgres:16
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_wal_senders=20
+      - -c
+      - max_replication_slots=20
+      - -c
+      - max_prepared_transactions=64
+    environment: *db-env
+    volumes:
+      - catalog-data:/var/lib/postgresql/data
+      - ./db/catalog/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./db/sql:/pb-sql:ro
+    ports: ["5440:5432"]
+    healthcheck: *db-healthcheck
+    restart: unless-stopped
+
+  # ---------------- Finland region (FI, EE) ----------------
+  fi-primary:
+    <<: *primary
+    environment:
+      <<: *db-env
+      REGION_CODE: FI
+      REGION_NO: "1"
+    volumes:
+      - fi-primary-data:/var/lib/postgresql/data
+      - ./db/primary/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./db/sql:/pb-sql:ro
+    ports: ["5441:5432"]
+
+  fi-replica:
+    <<: *replica
+    environment:
+      <<: *db-env
+      PRIMARY_HOST: fi-primary
+      SLOT_NAME: fi_replica
+    volumes:
+      - fi-replica-data:/var/lib/postgresql/data
+      - ./db/replica/entrypoint.sh:/pb/replica-entrypoint.sh:ro
+    ports: ["5442:5432"]
+    depends_on:
+      fi-primary: { condition: service_healthy }
+
+  # ---------------- Sweden region (SE, DK) ----------------
+  se-primary:
+    <<: *primary
+    environment:
+      <<: *db-env
+      REGION_CODE: SE
+      REGION_NO: "2"
+    volumes:
+      - se-primary-data:/var/lib/postgresql/data
+      - ./db/primary/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./db/sql:/pb-sql:ro
+    ports: ["5443:5432"]
+
+  se-replica:
+    <<: *replica
+    environment:
+      <<: *db-env
+      PRIMARY_HOST: se-primary
+      SLOT_NAME: se_replica
+    volumes:
+      - se-replica-data:/var/lib/postgresql/data
+      - ./db/replica/entrypoint.sh:/pb/replica-entrypoint.sh:ro
+    ports: ["5444:5432"]
+    depends_on:
+      se-primary: { condition: service_healthy }
+
+  # ---------------- Norway region (NO, IS) ----------------
+  no-primary:
+    <<: *primary
+    environment:
+      <<: *db-env
+      REGION_CODE: "NO"
+      REGION_NO: "3"
+    volumes:
+      - no-primary-data:/var/lib/postgresql/data
+      - ./db/primary/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./db/sql:/pb-sql:ro
+    ports: ["5445:5432"]
+
+  no-replica:
+    <<: *replica
+    environment:
+      <<: *db-env
+      PRIMARY_HOST: no-primary
+      SLOT_NAME: no_replica
+    volumes:
+      - no-replica-data:/var/lib/postgresql/data
+      - ./db/replica/entrypoint.sh:/pb/replica-entrypoint.sh:ro
+    ports: ["5446:5432"]
+    depends_on:
+      no-primary: { condition: service_healthy }
+
+  # ---------------- Poland region (PL, LT, LV) ----------------
+  pl-primary:
+    <<: *primary
+    environment:
+      <<: *db-env
+      REGION_CODE: PL
+      REGION_NO: "4"
+    volumes:
+      - pl-primary-data:/var/lib/postgresql/data
+      - ./db/primary/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./db/sql:/pb-sql:ro
+    ports: ["5447:5432"]
+
+  pl-replica:
+    <<: *replica
+    environment:
+      <<: *db-env
+      PRIMARY_HOST: pl-primary
+      SLOT_NAME: pl_replica
+    volumes:
+      - pl-replica-data:/var/lib/postgresql/data
+      - ./db/replica/entrypoint.sh:/pb/replica-entrypoint.sh:ro
+    ports: ["5448:5432"]
+    depends_on:
+      pl-primary: { condition: service_healthy }
+
+  # ---------------- Application side ----------------
+  vehicle-registry:
+    build: *app-build
+    command: ["node", "src/registry/server.js"]
+    environment:
+      REGISTRY_PORT: "4100"
+    ports: ["4100:4100"]
+    restart: unless-stopped
+
+  setup:
+    build: *app-build
+    command: ["node", "src/setup/index.js"]
+    environment: *app-env
+    restart: "no"
+    depends_on:
+      catalog-db: { condition: service_healthy }
+      fi-primary: { condition: service_healthy }
+      fi-replica: { condition: service_healthy }
+      se-primary: { condition: service_healthy }
+      se-replica: { condition: service_healthy }
+      no-primary: { condition: service_healthy }
+      no-replica: { condition: service_healthy }
+      pl-primary: { condition: service_healthy }
+      pl-replica: { condition: service_healthy }
+
+  app:
+    build: *app-build
+    command: ["node", "src/server.js"]
+    environment:
+      <<: *app-env
+      PORT: "3000"
+      JWT_SECRET: ${JWT_SECRET:-partbridge-dev-secret-change-me}
+      ALLOW_FAULT_INJECTION: ${ALLOW_FAULT_INJECTION:-true}
+    ports: ["3000:3000"]
+    restart: unless-stopped
+    depends_on:
+      setup: { condition: service_completed_successfully }
+      vehicle-registry: { condition: service_started }
+
+volumes:
+  catalog-data:
+  fi-primary-data:
+  fi-replica-data:
+  se-primary-data:
+  se-replica-data:
+  no-primary-data:
+  no-replica-data:
+  pl-primary-data:
+  pl-replica-data:

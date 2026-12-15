@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PartBridge</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f3f1ec; color: #1d2b2c; margin: 2rem; }
+    h1 { color: #0f5b61; }
+    pre { background: #fff; border-radius: 12px; padding: 1rem; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>PartBridge</h1>
+  <p>Phase 1 skeleton. Cluster status from <code>GET /api/status</code>:</p>
+  <pre id="out">loading…</pre>
+  <script type="module">
+    const res = await fetch('/api/status');
+    document.getElementById('out').textContent = JSON.stringify(await res.json(), null, 2);
+  </script>
+</body>
+</html>

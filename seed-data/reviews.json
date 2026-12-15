@@ -1,0 +1,10 @@
+{
+  "_format": "Review texts by star rating. The generator picks one at random (or leaves the text empty).",
+  "texts": {
+    "5": ["Fast delivery and the part fitted perfectly.", "Exactly as described, well packed.", "Great seller, will buy again.", "Used part in very good condition.", "Arrived a day earlier than promised."],
+    "4": ["Good part, delivery took one day longer.", "Works fine, packaging could be better.", "As described. Invoice came separately.", "Good price, small scratches as mentioned."],
+    "3": ["Part was OK but the delivery was slow.", "Fitted after some adjustment.", "Average experience, seller answered questions."],
+    "2": ["Wrong connector, had to return it.", "Delivery took over a week.", "Part was dirtier than in the description."],
+    "1": ["Part did not fit even though the OE number matched.", "Never received tracking information.", "Arrived broken."]
+  }
+}

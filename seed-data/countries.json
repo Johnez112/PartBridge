@@ -1,0 +1,156 @@
+{
+  "_format": "One entry per country. region: PartBridge region code. currency: currency used for prices of sellers and buyers in this country. vatRate: percent. phonePrefix: international calling code. plate: registry plate pattern (L = letter, N = digit, other characters kept) and the label on the plate. sellers: number of generated sellers. buyerWeight: relative share of generated buyers. dismantlerShare: share of sellers that are vehicle dismantlers (mostly used parts). carriers: local delivery companies. cities: name, postal code and weight. streets, firstNames, lastNames: used for generated people and addresses.",
+  "countries": {
+    "FI": {
+      "name": "Finland", "region": "FI", "currency": "EUR", "vatRate": 25.5, "phonePrefix": "+358",
+      "plate": { "pattern": "LLL-NNN", "label": "FIN" },
+      "sellers": 32, "buyerWeight": 22, "dismantlerShare": 0.4,
+      "carriers": ["Posti", "Matkahuolto", "DB Schenker"],
+      "cities": [
+        { "name": "Helsinki", "postalCode": "00100", "weight": 6 },
+        { "name": "Espoo", "postalCode": "02100", "weight": 3 },
+        { "name": "Tampere", "postalCode": "33100", "weight": 3 },
+        { "name": "Vantaa", "postalCode": "01300", "weight": 2 },
+        { "name": "Oulu", "postalCode": "90100", "weight": 2 },
+        { "name": "Turku", "postalCode": "20100", "weight": 2 },
+        { "name": "Jyväskylä", "postalCode": "40100", "weight": 1 },
+        { "name": "Lahti", "postalCode": "15100", "weight": 1 },
+        { "name": "Kuopio", "postalCode": "70100", "weight": 1 },
+        { "name": "Lappeenranta", "postalCode": "53100", "weight": 1 }
+      ],
+      "streets": ["Hämeenkatu", "Mannerheimintie", "Aleksanterinkatu", "Satakunnankatu", "Teollisuustie", "Koulukatu", "Rantatie", "Puistokatu"],
+      "firstNames": ["Mikko", "Juha", "Timo", "Matti", "Jari", "Antti", "Sanna", "Laura", "Anne", "Maria", "Elina", "Johanna", "Ville", "Joona", "Aino", "Eetu"],
+      "lastNames": ["Korhonen", "Virtanen", "Mäkinen", "Nieminen", "Mäkelä", "Hämäläinen", "Laine", "Heikkinen", "Koskinen", "Järvinen", "Lehtonen", "Saarinen"]
+    },
+    "EE": {
+      "name": "Estonia", "region": "FI", "currency": "EUR", "vatRate": 24, "phonePrefix": "+372",
+      "plate": { "pattern": "NNN LLL", "label": "EST" },
+      "sellers": 8, "buyerWeight": 5, "dismantlerShare": 0.5,
+      "carriers": ["Omniva", "DPD"],
+      "cities": [
+        { "name": "Tallinn", "postalCode": "10111", "weight": 5 },
+        { "name": "Tartu", "postalCode": "50090", "weight": 2 },
+        { "name": "Pärnu", "postalCode": "80010", "weight": 1 },
+        { "name": "Narva", "postalCode": "20308", "weight": 1 }
+      ],
+      "streets": ["Pärnu mnt", "Narva mnt", "Tartu mnt", "Peterburi tee", "Kalda tee"],
+      "firstNames": ["Andres", "Jaan", "Kristjan", "Mart", "Toomas", "Kadri", "Liis", "Mari", "Kertu", "Siim"],
+      "lastNames": ["Tamm", "Saar", "Sepp", "Mägi", "Kask", "Kukk", "Rebane", "Ilves", "Pärn", "Koppel"]
+    },
+    "SE": {
+      "name": "Sweden", "region": "SE", "currency": "SEK", "vatRate": 25, "phonePrefix": "+46",
+      "plate": { "pattern": "LLL NNL", "label": "S" },
+      "sellers": 33, "buyerWeight": 30, "dismantlerShare": 0.35,
+      "carriers": ["PostNord", "DHL", "Bring"],
+      "cities": [
+        { "name": "Stockholm", "postalCode": "111 20", "weight": 6 },
+        { "name": "Göteborg", "postalCode": "411 01", "weight": 4 },
+        { "name": "Malmö", "postalCode": "211 20", "weight": 3 },
+        { "name": "Uppsala", "postalCode": "753 20", "weight": 2 },
+        { "name": "Västerås", "postalCode": "721 30", "weight": 1 },
+        { "name": "Örebro", "postalCode": "702 10", "weight": 1 },
+        { "name": "Linköping", "postalCode": "582 20", "weight": 1 },
+        { "name": "Umeå", "postalCode": "903 20", "weight": 1 }
+      ],
+      "streets": ["Drottninggatan", "Storgatan", "Kungsgatan", "Industrivägen", "Södra vägen", "Järnvägsgatan", "Skolgatan"],
+      "firstNames": ["Anna", "Erik", "Lars", "Karl", "Johan", "Maria", "Eva", "Karin", "Sara", "Emma", "Oskar", "Lina", "Nils", "Elin"],
+      "lastNames": ["Andersson", "Johansson", "Karlsson", "Nilsson", "Eriksson", "Larsson", "Olsson", "Persson", "Svensson", "Lindqvist", "Berg", "Lindberg"]
+    },
+    "DK": {
+      "name": "Denmark", "region": "SE", "currency": "DKK", "vatRate": 25, "phonePrefix": "+45",
+      "plate": { "pattern": "LL NN NNN", "label": "DK" },
+      "sellers": 12, "buyerWeight": 10, "dismantlerShare": 0.35,
+      "carriers": ["PostNord", "GLS", "DAO"],
+      "cities": [
+        { "name": "København", "postalCode": "1050", "weight": 5 },
+        { "name": "Aarhus", "postalCode": "8000", "weight": 3 },
+        { "name": "Odense", "postalCode": "5000", "weight": 2 },
+        { "name": "Aalborg", "postalCode": "9000", "weight": 1 },
+        { "name": "Esbjerg", "postalCode": "6700", "weight": 1 }
+      ],
+      "streets": ["Vesterbrogade", "Nørregade", "Strandvejen", "Industrivej", "Hovedgaden", "Østergade"],
+      "firstNames": ["Mads", "Frederik", "Rasmus", "Søren", "Anders", "Mette", "Camilla", "Louise", "Sofie", "Ida"],
+      "lastNames": ["Jensen", "Nielsen", "Hansen", "Pedersen", "Andersen", "Christensen", "Larsen", "Sørensen", "Rasmussen", "Jørgensen"]
+    },
+    "NO": {
+      "name": "Norway", "region": "NO", "currency": "NOK", "vatRate": 25, "phonePrefix": "+47",
+      "plate": { "pattern": "LL NNNNN", "label": "N" },
+      "sellers": 21, "buyerWeight": 15, "dismantlerShare": 0.35,
+      "carriers": ["Bring", "PostNord", "Helthjem"],
+      "cities": [
+        { "name": "Oslo", "postalCode": "0150", "weight": 6 },
+        { "name": "Bergen", "postalCode": "5003", "weight": 3 },
+        { "name": "Trondheim", "postalCode": "7011", "weight": 2 },
+        { "name": "Stavanger", "postalCode": "4006", "weight": 2 },
+        { "name": "Drammen", "postalCode": "3015", "weight": 1 },
+        { "name": "Tromsø", "postalCode": "9008", "weight": 1 }
+      ],
+      "streets": ["Karl Johans gate", "Storgata", "Kongens gate", "Industriveien", "Strandgata", "Skolegata"],
+      "firstNames": ["Ole", "Lars", "Jon", "Per", "Magnus", "Ingrid", "Kari", "Nora", "Silje", "Emma", "Henrik", "Marte"],
+      "lastNames": ["Hansen", "Johansen", "Olsen", "Larsen", "Andersen", "Pedersen", "Nilsen", "Kristiansen", "Berg", "Haugen", "Bakken"]
+    },
+    "IS": {
+      "name": "Iceland", "region": "NO", "currency": "ISK", "vatRate": 24, "phonePrefix": "+354",
+      "plate": { "pattern": "LL LNN", "label": "IS" },
+      "sellers": 4, "buyerWeight": 2, "dismantlerShare": 0.5,
+      "carriers": ["Pósturinn", "DHL"],
+      "cities": [
+        { "name": "Reykjavík", "postalCode": "101", "weight": 5 },
+        { "name": "Kópavogur", "postalCode": "200", "weight": 2 },
+        { "name": "Akureyri", "postalCode": "600", "weight": 1 }
+      ],
+      "streets": ["Laugavegur", "Skólavörðustígur", "Hverfisgata", "Borgartún", "Smiðjuvegur"],
+      "firstNames": ["Jón", "Sigurður", "Guðmundur", "Gunnar", "Anna", "Guðrún", "Sigríður", "Kristín", "Helga"],
+      "lastNames": ["Jónsson", "Sigurðsson", "Guðmundsson", "Jónsdóttir", "Sigurðardóttir", "Magnússon", "Ólafsson", "Einarsdóttir"]
+    },
+    "PL": {
+      "name": "Poland", "region": "PL", "currency": "PLN", "vatRate": 23, "phonePrefix": "+48",
+      "plate": { "pattern": "LL NNNNN", "label": "PL" },
+      "sellers": 50, "buyerWeight": 20, "dismantlerShare": 0.6,
+      "carriers": ["InPost", "DPD", "DHL"],
+      "cities": [
+        { "name": "Warszawa", "postalCode": "00-001", "weight": 5 },
+        { "name": "Kraków", "postalCode": "30-001", "weight": 3 },
+        { "name": "Poznań", "postalCode": "60-101", "weight": 3 },
+        { "name": "Wrocław", "postalCode": "50-001", "weight": 3 },
+        { "name": "Łódź", "postalCode": "90-001", "weight": 2 },
+        { "name": "Gdańsk", "postalCode": "80-001", "weight": 2 },
+        { "name": "Szczecin", "postalCode": "70-001", "weight": 1 },
+        { "name": "Katowice", "postalCode": "40-001", "weight": 2 }
+      ],
+      "streets": ["ul. Marszałkowska", "ul. Długa", "ul. Przemysłowa", "ul. Polna", "ul. Leśna", "ul. Głogowska", "ul. Kolejowa"],
+      "firstNames": ["Tomasz", "Piotr", "Krzysztof", "Andrzej", "Paweł", "Michał", "Anna", "Katarzyna", "Magdalena", "Agnieszka", "Joanna", "Marcin"],
+      "lastNames": ["Nowak", "Kowalski", "Wiśniewski", "Wójcik", "Kowalczyk", "Kamiński", "Lewandowski", "Zieliński", "Szymański", "Woźniak", "Dąbrowski"]
+    },
+    "LT": {
+      "name": "Lithuania", "region": "PL", "currency": "EUR", "vatRate": 21, "phonePrefix": "+370",
+      "plate": { "pattern": "LLL NNN", "label": "LT" },
+      "sellers": 13, "buyerWeight": 4, "dismantlerShare": 0.6,
+      "carriers": ["Omniva", "DPD", "LP Express"],
+      "cities": [
+        { "name": "Vilnius", "postalCode": "LT-01100", "weight": 4 },
+        { "name": "Kaunas", "postalCode": "LT-44100", "weight": 3 },
+        { "name": "Klaipėda", "postalCode": "LT-91100", "weight": 1 },
+        { "name": "Šiauliai", "postalCode": "LT-76100", "weight": 1 }
+      ],
+      "streets": ["Gedimino pr.", "Laisvės al.", "Savanorių pr.", "Pramonės g.", "Taikos pr."],
+      "firstNames": ["Jonas", "Tomas", "Mantas", "Lukas", "Darius", "Rūta", "Asta", "Ieva", "Gintarė", "Paulius"],
+      "lastNames": ["Kazlauskas", "Jankauskas", "Petrauskas", "Stankevičius", "Vasiliauskas", "Žukauskas", "Butkus", "Paulauskas"]
+    },
+    "LV": {
+      "name": "Latvia", "region": "PL", "currency": "EUR", "vatRate": 21, "phonePrefix": "+371",
+      "plate": { "pattern": "LL-NNNN", "label": "LV" },
+      "sellers": 12, "buyerWeight": 3, "dismantlerShare": 0.6,
+      "carriers": ["Omniva", "DPD", "Latvijas Pasts"],
+      "cities": [
+        { "name": "Rīga", "postalCode": "LV-1050", "weight": 5 },
+        { "name": "Daugavpils", "postalCode": "LV-5401", "weight": 1 },
+        { "name": "Liepāja", "postalCode": "LV-3401", "weight": 1 },
+        { "name": "Jelgava", "postalCode": "LV-3001", "weight": 1 }
+      ],
+      "streets": ["Brīvības iela", "Krasta iela", "Maskavas iela", "Rūpniecības iela", "Lāčplēša iela"],
+      "firstNames": ["Jānis", "Andris", "Mārtiņš", "Edgars", "Kristaps", "Anna", "Līga", "Ilze", "Inese", "Laura"],
+      "lastNames": ["Bērziņš", "Kalniņš", "Ozoliņš", "Jansons", "Liepiņš", "Krūmiņš", "Balodis", "Zariņš", "Pētersons"]
+    }
+  }
+}

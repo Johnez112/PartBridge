@@ -1,0 +1,240 @@
+{
+  "_format": "makes: OE number pattern per make (N = digit, L = letter, other characters are kept for display; the normalised OE number strips spaces, dashes and dots). models: one entry per model generation; every engine becomes one vehicle_model row. platform groups models that share body/chassis parts; makeGroup groups makes that share engine parts. popularity weights the registry plates and orders.",
+  "makes": {
+    "Volkswagen": { "makeGroup": "VAG", "oePattern": "NLN NNN NNN" },
+    "Skoda": { "makeGroup": "VAG", "oePattern": "NLN NNN NNN" },
+    "Seat": { "makeGroup": "VAG", "oePattern": "NLN NNN NNN" },
+    "Audi": { "makeGroup": "VAG", "oePattern": "NLN NNN NNN" },
+    "Toyota": { "makeGroup": "Toyota", "oePattern": "NNNNN-NNNNN" },
+    "Volvo": { "makeGroup": "Volvo", "oePattern": "NNNNNNNN" },
+    "Ford": { "makeGroup": "Ford", "oePattern": "LLNL-NNNNN-LL" },
+    "Opel": { "makeGroup": "Opel", "oePattern": "NNNNNNNN" },
+    "BMW": { "makeGroup": "BMW", "oePattern": "NN NN N NNN NNN" },
+    "Mercedes-Benz": { "makeGroup": "Mercedes", "oePattern": "ANNN NNN NN NN" },
+    "Renault": { "makeGroup": "Renault-Nissan", "oePattern": "NNNNNNNNNL" },
+    "Nissan": { "makeGroup": "Renault-Nissan", "oePattern": "NNNNNNNNNL" },
+    "Dacia": { "makeGroup": "Renault-Nissan", "oePattern": "NNNNNNNNNL" },
+    "Hyundai": { "makeGroup": "Hyundai-Kia", "oePattern": "NNNNN-LNNNN" },
+    "Kia": { "makeGroup": "Hyundai-Kia", "oePattern": "NNNNN-LNNNN" },
+    "Peugeot": { "makeGroup": "PSA", "oePattern": "NNNNNNNNNN" },
+    "Citroen": { "makeGroup": "PSA", "oePattern": "NNNNNNNNNN" },
+    "Mazda": { "makeGroup": "Mazda", "oePattern": "LLNN-NN-NNNL" }
+  },
+  "models": [
+    { "make": "Volkswagen", "model": "Golf", "generation": "VII", "platform": "VAG-MQB", "yearFrom": 2013, "yearTo": 2020, "popularity": 10,
+      "engines": [
+        { "variant": "1.6 TDI", "code": "CXXB", "fuel": "diesel", "powerKw": 81 },
+        { "variant": "2.0 TDI", "code": "CRBC", "fuel": "diesel", "powerKw": 110 },
+        { "variant": "1.4 TSI", "code": "CZCA", "fuel": "petrol", "powerKw": 92 },
+        { "variant": "1.0 TSI", "code": "CHZD", "fuel": "petrol", "powerKw": 81 }
+      ] },
+    { "make": "Skoda", "model": "Octavia", "generation": "III", "platform": "VAG-MQB", "yearFrom": 2013, "yearTo": 2020, "popularity": 9,
+      "engines": [
+        { "variant": "1.6 TDI", "code": "CLHA", "fuel": "diesel", "powerKw": 77 },
+        { "variant": "2.0 TDI", "code": "CRMB", "fuel": "diesel", "powerKw": 110 },
+        { "variant": "1.4 TSI", "code": "CZDA", "fuel": "petrol", "powerKw": 110 }
+      ] },
+    { "make": "Seat", "model": "Leon", "generation": "III", "platform": "VAG-MQB", "yearFrom": 2013, "yearTo": 2020, "popularity": 4,
+      "engines": [
+        { "variant": "1.4 TSI", "code": "CZEA", "fuel": "petrol", "powerKw": 110 },
+        { "variant": "1.6 TDI", "code": "CXXB", "fuel": "diesel", "powerKw": 81 }
+      ] },
+    { "make": "Audi", "model": "A3", "generation": "8V", "platform": "VAG-MQB", "yearFrom": 2012, "yearTo": 2020, "popularity": 5,
+      "engines": [
+        { "variant": "1.4 TFSI", "code": "CZEA", "fuel": "petrol", "powerKw": 110 },
+        { "variant": "2.0 TDI", "code": "CRLB", "fuel": "diesel", "powerKw": 110 }
+      ] },
+    { "make": "Volkswagen", "model": "Passat", "generation": "B8", "platform": "VAG-MQB", "yearFrom": 2014, "yearTo": 2023, "popularity": 6,
+      "engines": [
+        { "variant": "2.0 TDI", "code": "DFGA", "fuel": "diesel", "powerKw": 110 },
+        { "variant": "1.4 TSI", "code": "CZEA", "fuel": "petrol", "powerKw": 110 }
+      ] },
+    { "make": "Volkswagen", "model": "Tiguan", "generation": "II", "platform": "VAG-MQB", "yearFrom": 2016, "yearTo": 2023, "popularity": 6,
+      "engines": [
+        { "variant": "2.0 TDI", "code": "DFGA", "fuel": "diesel", "powerKw": 110 },
+        { "variant": "1.4 TSI", "code": "CZEA", "fuel": "petrol", "powerKw": 110 }
+      ] },
+    { "make": "Volkswagen", "model": "Golf", "generation": "VI", "platform": "VAG-PQ35", "yearFrom": 2008, "yearTo": 2013, "popularity": 7,
+      "engines": [
+        { "variant": "1.6 TDI", "code": "CAYC", "fuel": "diesel", "powerKw": 77 },
+        { "variant": "1.4 TSI", "code": "CAXA", "fuel": "petrol", "powerKw": 90 }
+      ] },
+    { "make": "Skoda", "model": "Octavia", "generation": "II", "platform": "VAG-PQ35", "yearFrom": 2004, "yearTo": 2013, "popularity": 6,
+      "engines": [
+        { "variant": "1.9 TDI", "code": "BXE", "fuel": "diesel", "powerKw": 77 },
+        { "variant": "1.6 MPI", "code": "BSE", "fuel": "petrol", "powerKw": 75 }
+      ] },
+    { "make": "Toyota", "model": "Corolla", "generation": "E210", "platform": "TOY-TNGA-C", "yearFrom": 2019, "yearTo": 2025, "popularity": 9,
+      "engines": [
+        { "variant": "1.8 Hybrid", "code": "2ZR-FXE", "fuel": "hybrid", "powerKw": 90 },
+        { "variant": "2.0 Hybrid", "code": "M20A-FXS", "fuel": "hybrid", "powerKw": 135 }
+      ] },
+    { "make": "Toyota", "model": "C-HR", "generation": "AX10", "platform": "TOY-TNGA-C", "yearFrom": 2016, "yearTo": 2023, "popularity": 5,
+      "engines": [
+        { "variant": "1.8 Hybrid", "code": "2ZR-FXE", "fuel": "hybrid", "powerKw": 90 }
+      ] },
+    { "make": "Toyota", "model": "RAV4", "generation": "XA50", "platform": "TOY-TNGA-K", "yearFrom": 2018, "yearTo": 2025, "popularity": 7,
+      "engines": [
+        { "variant": "2.5 Hybrid", "code": "A25A-FXS", "fuel": "hybrid", "powerKw": 160 }
+      ] },
+    { "make": "Toyota", "model": "Corolla", "generation": "E150", "platform": "TOY-MC", "yearFrom": 2007, "yearTo": 2013, "popularity": 5,
+      "engines": [
+        { "variant": "1.6 VVT-i", "code": "1ZR-FE", "fuel": "petrol", "powerKw": 91 },
+        { "variant": "1.4 D-4D", "code": "1ND-TV", "fuel": "diesel", "powerKw": 66 }
+      ] },
+    { "make": "Toyota", "model": "Auris", "generation": "E180", "platform": "TOY-MC", "yearFrom": 2012, "yearTo": 2018, "popularity": 6,
+      "engines": [
+        { "variant": "1.8 Hybrid", "code": "2ZR-FXE", "fuel": "hybrid", "powerKw": 73 },
+        { "variant": "1.4 D-4D", "code": "1ND-TV", "fuel": "diesel", "powerKw": 66 }
+      ] },
+    { "make": "Toyota", "model": "Yaris", "generation": "XP130", "platform": "TOY-B", "yearFrom": 2011, "yearTo": 2020, "popularity": 6,
+      "engines": [
+        { "variant": "1.0 VVT-i", "code": "1KR-FE", "fuel": "petrol", "powerKw": 51 },
+        { "variant": "1.5 Hybrid", "code": "1NZ-FXE", "fuel": "hybrid", "powerKw": 55 }
+      ] },
+    { "make": "Volvo", "model": "XC60", "generation": "II", "platform": "VOL-SPA", "yearFrom": 2017, "yearTo": 2025, "popularity": 7,
+      "engines": [
+        { "variant": "D4", "code": "D4204T14", "fuel": "diesel", "powerKw": 140 },
+        { "variant": "T8 Recharge", "code": "B4204T35", "fuel": "hybrid", "powerKw": 223 }
+      ] },
+    { "make": "Volvo", "model": "XC90", "generation": "II", "platform": "VOL-SPA", "yearFrom": 2015, "yearTo": 2025, "popularity": 5,
+      "engines": [
+        { "variant": "D5", "code": "D4204T23", "fuel": "diesel", "powerKw": 173 }
+      ] },
+    { "make": "Volvo", "model": "V60", "generation": "II", "platform": "VOL-SPA", "yearFrom": 2018, "yearTo": 2025, "popularity": 6,
+      "engines": [
+        { "variant": "B4", "code": "B4204T", "fuel": "hybrid", "powerKw": 145 }
+      ] },
+    { "make": "Volvo", "model": "XC60", "generation": "I", "platform": "VOL-P3", "yearFrom": 2008, "yearTo": 2017, "popularity": 6,
+      "engines": [
+        { "variant": "D5", "code": "D5244T", "fuel": "diesel", "powerKw": 136 },
+        { "variant": "D4", "code": "D4204T5", "fuel": "diesel", "powerKw": 133 }
+      ] },
+    { "make": "Volvo", "model": "V70", "generation": "III", "platform": "VOL-P3", "yearFrom": 2007, "yearTo": 2016, "popularity": 6,
+      "engines": [
+        { "variant": "D5", "code": "D5244T15", "fuel": "diesel", "powerKw": 151 }
+      ] },
+    { "make": "Volvo", "model": "V60", "generation": "I", "platform": "VOL-P3", "yearFrom": 2010, "yearTo": 2018, "popularity": 6,
+      "engines": [
+        { "variant": "D4", "code": "D4204T5", "fuel": "diesel", "powerKw": 133 },
+        { "variant": "D2", "code": "D4162T", "fuel": "diesel", "powerKw": 84 }
+      ] },
+    { "make": "Ford", "model": "Focus", "generation": "III", "platform": "FORD-C1", "yearFrom": 2011, "yearTo": 2018, "popularity": 7,
+      "engines": [
+        { "variant": "1.0 EcoBoost", "code": "M1DA", "fuel": "petrol", "powerKw": 74 },
+        { "variant": "1.6 TDCi", "code": "T1DA", "fuel": "diesel", "powerKw": 70 },
+        { "variant": "1.6 Ti-VCT", "code": "IQDB", "fuel": "petrol", "powerKw": 92 }
+      ] },
+    { "make": "Ford", "model": "Kuga", "generation": "II", "platform": "FORD-C1", "yearFrom": 2012, "yearTo": 2019, "popularity": 4,
+      "engines": [
+        { "variant": "2.0 TDCi", "code": "T7MA", "fuel": "diesel", "powerKw": 110 }
+      ] },
+    { "make": "Ford", "model": "C-Max", "generation": "II", "platform": "FORD-C1", "yearFrom": 2010, "yearTo": 2019, "popularity": 3,
+      "engines": [
+        { "variant": "1.0 EcoBoost", "code": "M1DA", "fuel": "petrol", "powerKw": 74 }
+      ] },
+    { "make": "Ford", "model": "Focus", "generation": "IV", "platform": "FORD-C2", "yearFrom": 2018, "yearTo": 2025, "popularity": 5,
+      "engines": [
+        { "variant": "1.5 EcoBlue", "code": "XWDB", "fuel": "diesel", "powerKw": 88 }
+      ] },
+    { "make": "Ford", "model": "Mondeo", "generation": "IV", "platform": "FORD-CD", "yearFrom": 2007, "yearTo": 2014, "popularity": 4,
+      "engines": [
+        { "variant": "2.0 TDCi", "code": "UFBA", "fuel": "diesel", "powerKw": 103 }
+      ] },
+    { "make": "Opel", "model": "Astra", "generation": "J", "platform": "GM-DELTA2", "yearFrom": 2009, "yearTo": 2015, "popularity": 5,
+      "engines": [
+        { "variant": "1.4 Turbo", "code": "A14NET", "fuel": "petrol", "powerKw": 103 },
+        { "variant": "1.7 CDTI", "code": "A17DTR", "fuel": "diesel", "powerKw": 81 }
+      ] },
+    { "make": "Opel", "model": "Insignia", "generation": "A", "platform": "GM-EPSILON2", "yearFrom": 2008, "yearTo": 2017, "popularity": 4,
+      "engines": [
+        { "variant": "2.0 CDTI", "code": "A20DTH", "fuel": "diesel", "powerKw": 118 }
+      ] },
+    { "make": "Opel", "model": "Astra", "generation": "K", "platform": "GM-D2XX", "yearFrom": 2015, "yearTo": 2021, "popularity": 4,
+      "engines": [
+        { "variant": "1.6 CDTI", "code": "B16DTH", "fuel": "diesel", "powerKw": 100 },
+        { "variant": "1.4 Turbo", "code": "B14XFT", "fuel": "petrol", "powerKw": 92 }
+      ] },
+    { "make": "BMW", "model": "3 Series", "generation": "F30", "platform": "BMW-F", "yearFrom": 2012, "yearTo": 2019, "popularity": 6,
+      "engines": [
+        { "variant": "320d", "code": "N47D20C", "fuel": "diesel", "powerKw": 135 },
+        { "variant": "320d", "code": "B47D20A", "fuel": "diesel", "powerKw": 140 },
+        { "variant": "318i", "code": "B38B15A", "fuel": "petrol", "powerKw": 100 }
+      ] },
+    { "make": "BMW", "model": "5 Series", "generation": "F10", "platform": "BMW-F", "yearFrom": 2010, "yearTo": 2017, "popularity": 4,
+      "engines": [
+        { "variant": "520d", "code": "N47D20C", "fuel": "diesel", "powerKw": 135 }
+      ] },
+    { "make": "BMW", "model": "1 Series", "generation": "F20", "platform": "BMW-F", "yearFrom": 2011, "yearTo": 2019, "popularity": 4,
+      "engines": [
+        { "variant": "116d", "code": "N47D16A", "fuel": "diesel", "powerKw": 85 },
+        { "variant": "118i", "code": "B38B15A", "fuel": "petrol", "powerKw": 100 }
+      ] },
+    { "make": "Mercedes-Benz", "model": "C-Class", "generation": "W205", "platform": "MB-MRA", "yearFrom": 2014, "yearTo": 2021, "popularity": 5,
+      "engines": [
+        { "variant": "C 220 d", "code": "OM651", "fuel": "diesel", "powerKw": 125 },
+        { "variant": "C 200", "code": "M274", "fuel": "petrol", "powerKw": 135 }
+      ] },
+    { "make": "Mercedes-Benz", "model": "E-Class", "generation": "W212", "platform": "MB-W212", "yearFrom": 2009, "yearTo": 2016, "popularity": 4,
+      "engines": [
+        { "variant": "E 220 CDI", "code": "OM651", "fuel": "diesel", "powerKw": 125 }
+      ] },
+    { "make": "Mercedes-Benz", "model": "A-Class", "generation": "W176", "platform": "MB-MFA", "yearFrom": 2012, "yearTo": 2018, "popularity": 4,
+      "engines": [
+        { "variant": "A 180 CDI", "code": "OM607", "fuel": "diesel", "powerKw": 80 }
+      ] },
+    { "make": "Renault", "model": "Clio", "generation": "IV", "platform": "RN-B", "yearFrom": 2012, "yearTo": 2019, "popularity": 5,
+      "engines": [
+        { "variant": "1.5 dCi", "code": "K9K", "fuel": "diesel", "powerKw": 66 },
+        { "variant": "0.9 TCe", "code": "H4Bt", "fuel": "petrol", "powerKw": 66 }
+      ] },
+    { "make": "Renault", "model": "Megane", "generation": "III", "platform": "RN-C", "yearFrom": 2008, "yearTo": 2016, "popularity": 4,
+      "engines": [
+        { "variant": "1.5 dCi", "code": "K9K", "fuel": "diesel", "powerKw": 81 }
+      ] },
+    { "make": "Nissan", "model": "Qashqai", "generation": "J11", "platform": "RN-CMF-CD", "yearFrom": 2013, "yearTo": 2021, "popularity": 6,
+      "engines": [
+        { "variant": "1.5 dCi", "code": "K9K", "fuel": "diesel", "powerKw": 81 },
+        { "variant": "1.2 DIG-T", "code": "HRA2DDT", "fuel": "petrol", "powerKw": 85 }
+      ] },
+    { "make": "Dacia", "model": "Duster", "generation": "I", "platform": "RN-B0", "yearFrom": 2010, "yearTo": 2017, "popularity": 4,
+      "engines": [
+        { "variant": "1.5 dCi", "code": "K9K", "fuel": "diesel", "powerKw": 80 }
+      ] },
+    { "make": "Hyundai", "model": "i30", "generation": "GD", "platform": "HK-J5", "yearFrom": 2011, "yearTo": 2017, "popularity": 5,
+      "engines": [
+        { "variant": "1.6 CRDi", "code": "D4FB", "fuel": "diesel", "powerKw": 81 },
+        { "variant": "1.4 MPI", "code": "G4FA", "fuel": "petrol", "powerKw": 73 }
+      ] },
+    { "make": "Kia", "model": "Ceed", "generation": "JD", "platform": "HK-J5", "yearFrom": 2012, "yearTo": 2018, "popularity": 5,
+      "engines": [
+        { "variant": "1.6 CRDi", "code": "D4FB", "fuel": "diesel", "powerKw": 94 }
+      ] },
+    { "make": "Kia", "model": "Sportage", "generation": "QL", "platform": "HK-TL", "yearFrom": 2015, "yearTo": 2021, "popularity": 5,
+      "engines": [
+        { "variant": "1.7 CRDi", "code": "D4FD", "fuel": "diesel", "powerKw": 85 }
+      ] },
+    { "make": "Hyundai", "model": "Tucson", "generation": "TL", "platform": "HK-TL", "yearFrom": 2015, "yearTo": 2020, "popularity": 4,
+      "engines": [
+        { "variant": "1.7 CRDi", "code": "D4FD", "fuel": "diesel", "powerKw": 85 }
+      ] },
+    { "make": "Peugeot", "model": "308", "generation": "T9", "platform": "PSA-EMP2", "yearFrom": 2013, "yearTo": 2021, "popularity": 4,
+      "engines": [
+        { "variant": "1.6 BlueHDi", "code": "DV6FC", "fuel": "diesel", "powerKw": 88 },
+        { "variant": "1.2 PureTech", "code": "EB2DTS", "fuel": "petrol", "powerKw": 96 }
+      ] },
+    { "make": "Citroen", "model": "C4 Picasso", "generation": "II", "platform": "PSA-EMP2", "yearFrom": 2013, "yearTo": 2022, "popularity": 3,
+      "engines": [
+        { "variant": "1.6 BlueHDi", "code": "DV6FC", "fuel": "diesel", "powerKw": 88 }
+      ] },
+    { "make": "Mazda", "model": "6", "generation": "GJ", "platform": "MZ-SKYACTIV", "yearFrom": 2012, "yearTo": 2022, "popularity": 4,
+      "engines": [
+        { "variant": "2.2 SKYACTIV-D", "code": "SH", "fuel": "diesel", "powerKw": 110 },
+        { "variant": "2.0 SKYACTIV-G", "code": "PE", "fuel": "petrol", "powerKw": 107 }
+      ] },
+    { "make": "Mazda", "model": "CX-5", "generation": "KE", "platform": "MZ-SKYACTIV", "yearFrom": 2012, "yearTo": 2017, "popularity": 4,
+      "engines": [
+        { "variant": "2.2 SKYACTIV-D", "code": "SH", "fuel": "diesel", "powerKw": 110 }
+      ] }
+  ]
+}

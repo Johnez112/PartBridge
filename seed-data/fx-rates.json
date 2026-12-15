@@ -1,0 +1,4 @@
+{
+  "_format": "Units of each currency per 1 EUR. Stored in the catalog table fx_rate and replicated to every region, so every region converts with the same rates.",
+  "rates": { "EUR": 1, "SEK": 11.2, "DKK": 7.46, "NOK": 11.6, "ISK": 150, "PLN": 4.27 }
+}

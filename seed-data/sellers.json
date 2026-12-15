@@ -1,0 +1,15 @@
+{
+  "_format": "Seller name parts per country. A generated name is built from one template: {city} = seller's city, {word} = a word from words, {core} = a word from cores, {legal} = a legal form. dismantlerWords are used for dismantlers, words for retailers.",
+  "templates": ["{core} {word} {legal}", "{word} {city}", "{core} {legal}", "{city} {word} {legal}", "{core} {word}"],
+  "countries": {
+    "FI": { "words": ["Varaosat", "Autovaraosa", "Osamyynti", "Varaosa Center"], "dismantlerWords": ["Purkaamo", "Autopurku", "Purkuosat"], "cores": ["Pohjolan", "Suomen", "Järvi", "Kärkkäinen", "Nopea", "Itä", "Länsi", "Hämeen"], "legal": ["Oy", "Ky", "Oy Ab"] },
+    "EE": { "words": ["Parts", "Autoosad", "Varuosad"], "dismantlerWords": ["Lammutus", "Autolammutus"], "cores": ["Balti", "Tallinna", "Põhja", "Eesti", "Kiire"], "legal": ["OÜ", "AS"] },
+    "SE": { "words": ["Reservdelar", "Bildelar", "Parts", "Brakes"], "dismantlerWords": ["Bildemontering", "Skrot", "Begagnade Bildelar"], "cores": ["Nordic", "Svenska", "Norrlands", "Väst", "Skåne", "Snabba", "Kungs"], "legal": ["AB", "HB"] },
+    "DK": { "words": ["Autodele", "Reservedele", "Parts"], "dismantlerWords": ["Autoophug", "Bilophug"], "cores": ["Dansk", "Nord", "Jysk", "Fyns", "Øst"], "legal": ["ApS", "A/S"] },
+    "NO": { "words": ["Bildeler", "Reservedeler", "Parts"], "dismantlerWords": ["Bilopphugging", "Bilsenter Brukte Deler"], "cores": ["Norsk", "Fjord", "Nord", "Vest", "Trøndelag", "Polar"], "legal": ["AS"] },
+    "IS": { "words": ["Varahlutir", "Bílapartar"], "dismantlerWords": ["Partasala", "Bílapartasala"], "cores": ["Íslenska", "Norður", "Reykja"], "legal": ["ehf."] },
+    "PL": { "words": ["Auto Części", "Części Samochodowe", "Auto Parts", "Motoparts"], "dismantlerWords": ["Auto Złom", "Demontaż Pojazdów", "Szrot", "Auto Parts"], "cores": ["Baltic", "Polski", "Wielkopolska", "Mazowsze", "Śląsk", "Euro", "Max", "Auto-Hurt"], "legal": ["Sp. z o.o.", "s.c.", "S.A."] },
+    "LT": { "words": ["Autodalys", "Auto Parts"], "dismantlerWords": ["Autolaužynas", "Naudotos Dalys"], "cores": ["Baltic", "Lietuvos", "Vilniaus", "Kauno", "Greitos"], "legal": ["UAB", "MB"] },
+    "LV": { "words": ["Auto Detaļas", "Rezerves Daļas", "Auto Parts"], "dismantlerWords": ["Auto Demontāža", "Lietotas Detaļas"], "cores": ["Baltic", "Rīgas", "Latvijas", "Kurzemes", "Ātrās"], "legal": ["SIA"] }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_format": "Fixed data that matches the Part 1 mockups. parts: catalog parts with a fixed OE number (display form; the normalised form is derived); fits is one of platforms, engines (codes) or models ('Make Model Generation'). A showcase part with the same name and scope as a generated part replaces it. sellers: fixed sellers (counted inside the per-country totals). listings: fixed listings, price in the seller's currency. accounts: demo users, all with the same password. plates: registry entries that always exist.",
+  "password": "demo1234",
+  "parts": [
+    { "oe": "5Q0615123", "name": "Brake caliper, front left", "category": "Brakes", "manufacturer": "Volkswagen", "fits": { "platforms": ["VAG-MQB"] } },
+    { "oe": "3Q0907275B", "name": "Wheel speed sensor, front", "category": "Brakes", "manufacturer": "Volkswagen", "fits": { "platforms": ["VAG-MQB"] } },
+    { "oe": "1K0199262", "name": "Engine mount, right", "category": "Engine", "manufacturer": "Volkswagen", "fits": { "platforms": ["VAG-PQ35"] } },
+    { "oe": "0AM300057", "name": "Gearbox DSG 7-speed", "category": "Transmission", "manufacturer": "Volkswagen", "fits": { "engines": ["CXXB", "CZCA", "CHZD", "CLHA", "CZDA", "CZEA", "CAYC", "CAXA"] } },
+    { "oe": "G 052 182", "name": "Gearbox oil, 1 l", "category": "Transmission", "manufacturer": "Volkswagen", "fits": { "engines": ["CXXB", "CZCA", "CHZD", "CLHA", "CZDA", "CZEA", "CAYC", "CAXA"] } },
+    { "oe": "0AM 141 777", "name": "Clutch fork seal set", "category": "Transmission", "manufacturer": "Volkswagen", "fits": { "engines": ["CXXB", "CZCA", "CHZD", "CLHA", "CZDA", "CZEA", "CAYC", "CAXA"] } },
+    { "oe": "04L130277AC", "name": "Fuel injector", "category": "Engine", "manufacturer": "Volkswagen", "fits": { "engines": ["CXXB", "CRBC", "CLHA", "CRMB", "CRLB", "DFGA"] } },
+    { "oe": "5G0941005", "name": "Headlight, left", "category": "Lights", "manufacturer": "Volkswagen", "fits": { "models": ["Volkswagen Golf VII"] } }
+  ],
+  "sellers": [
+    { "key": "baltic", "company": "Baltic Auto Parts", "country": "PL", "city": "Poznań", "type": "dismantler", "businessId": "PL7792433421" },
+    { "key": "purkaamo-lahti", "company": "Purkaamo Lahti", "country": "FI", "city": "Lahti", "type": "dismantler", "businessId": "FI2734118-6" },
+    { "key": "nordic-brakes", "company": "Nordic Brakes AB", "country": "SE", "city": "Malmö", "type": "retailer", "businessId": "SE556812345601" },
+    { "key": "varaosa", "company": "Varaosa Center", "country": "FI", "city": "Tampere", "type": "retailer", "businessId": "FI1987654-3" },
+    { "key": "tallinn-parts", "company": "Tallinn Parts OÜ", "country": "EE", "city": "Tallinn", "type": "retailer", "businessId": "EE14523677" }
+  ],
+  "listings": [
+    { "seller": "baltic", "oe": "5Q0615123", "sku": "BAP-10421", "title": "Brake caliper, front left", "description": "Used · tested · 62 000 km", "condition": "used", "price": 205.00, "stock": 1, "mileageKm": 62000 },
+    { "seller": "baltic", "oe": "0AM300057", "sku": "BAP-10422", "title": "Gearbox DSG 7-speed", "description": "Used · tested · 74 000 km · 6-month warranty", "condition": "used", "price": 3373.30, "stock": 1, "mileageKm": 74000, "warrantyMonths": 6 },
+    { "seller": "purkaamo-lahti", "oe": "5Q0615123", "sku": "PLA-5521", "title": "Brake caliper, front left", "description": "Used · 88 000 km", "condition": "used", "price": 59.00, "stock": 2, "mileageKm": 88000 },
+    { "seller": "nordic-brakes", "oe": "5Q0615123", "sku": "NB-24.3355-1735.5", "title": "ATE brake caliper 24.3355-1735.5", "description": "Remanufactured", "condition": "new", "price": 950.90, "stock": 14 },
+    { "seller": "varaosa", "oe": "5Q0615123", "sku": "VC-BHN1153E", "title": "TRW brake caliper BHN1153E", "description": "New · 2-year warranty", "condition": "new", "price": 112.50, "stock": 6, "warrantyMonths": 24 },
+    { "seller": "varaosa", "oe": "G052182", "sku": "VC-G052182", "title": "Gearbox oil G 052 182, 1 l", "description": "New", "condition": "new", "price": 18.90, "stock": 40 },
+    { "seller": "varaosa", "oe": "0AM141777", "sku": "VC-0AM141777", "title": "Clutch fork seal set", "description": "New", "condition": "new", "price": 24.90, "stock": 12 },
+    { "seller": "tallinn-parts", "oe": "5Q0615123", "sku": "TP-0986135456", "title": "Bosch brake caliper 0 986 135 456", "description": "New", "condition": "new", "price": 118.00, "stock": 3 }
+  ],
+  "accounts": [
+    { "email": "workshop@tampere-auto.fi", "role": "buyer", "buyerType": "workshop", "country": "FI", "city": "Tampere", "name": "Jari Virtanen", "company": "Workshop Tampere Oy", "phone": "+358 40 123 4567", "street": "Teollisuustie 12" },
+    { "email": "mikko@example.fi", "role": "buyer", "buyerType": "private", "country": "FI", "city": "Tampere", "name": "Mikko Mäkinen", "phone": "+358 50 765 4321", "street": "Hämeenkatu 5 B 12" },
+    { "email": "anna@example.se", "role": "buyer", "buyerType": "private", "country": "SE", "city": "Stockholm", "name": "Anna Lindqvist", "phone": "+46 70 123 45 67", "street": "Drottninggatan 22" },
+    { "email": "sales@balticautoparts.pl", "role": "seller", "seller": "baltic", "name": "Tomasz Nowak" },
+    { "email": "myynti@varaosacenter.fi", "role": "seller", "seller": "varaosa", "name": "Sanna Laine" },
+    { "email": "cs.fi@partbridge.eu", "role": "customer_service", "country": "FI", "name": "Laura Koskinen" },
+    { "email": "admin@partbridge.eu", "role": "admin", "country": "FI", "name": "Antti Korhonen" }
+  ],
+  "plates": [
+    { "country": "FI", "plate": "ABC-123", "model": "Volkswagen Golf VII", "engine": "CXXB", "year": 2015 },
+    { "country": "SE", "plate": "KLM 45B", "model": "Volvo XC60 II", "engine": "D4204T14", "year": 2019 },
+    { "country": "PL", "plate": "PO 12345", "model": "Skoda Octavia III", "engine": "CLHA", "year": 2016 },
+    { "country": "NO", "plate": "EL 54321", "model": "Toyota RAV4 XA50", "engine": "A25A-FXS", "year": 2020 }
+  ]
+}

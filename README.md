@@ -1,0 +1,119 @@
+# PartBridge – Part 2 prototype
+
+LUT CT80A0000 Data-Intensive Systems (2026), Group 7: Joona Pigg, Miro Raike, Samuel Kosola, Tommi Paakkunainen.
+
+A working prototype of the PartBridge design from Part 1: a car spare parts marketplace for nine countries,
+with four regional PostgreSQL clusters (primary + synchronous streaming replica), a catalog master replicated
+to every region with logical replication, and a Node.js application that routes queries to regions and
+coordinates cross-region orders with two-phase commit.
+
+> Status: phase 1 (databases, replication, mock data). Scenarios follow in phase 2.
+
+## Quick start
+
+Requirements: Docker Desktop (with WSL 2 on Windows). Nothing else needs to be installed.
+
+```bash
+docker compose up --build
+```
+
+The first start takes a few minutes: nine databases initialise, the replicas clone their primaries, and the
+`setup` container switches on synchronous replication, creates the catalog subscriptions and loads the mock data.
+When `setup` prints `done`, open <http://localhost:3000>.
+
+Reset everything (all data is regenerated identically on the next start):
+
+```bash
+docker compose down -v
+```
+
+## Containers
+
+| Service | Host port | Role |
+| --- | --- | --- |
+| `catalog-db` | 5440 | Catalog master, `wal_level=logical`, publication `catalog_pub` |
+| `fi-primary` / `fi-replica` | 5441 / 5442 | Finland region (FI, EE) |
+| `se-primary` / `se-replica` | 5443 / 5444 | Sweden region (SE, DK) |
+| `no-primary` / `no-replica` | 5445 / 5446 | Norway region (NO, IS) |
+| `pl-primary` / `pl-replica` | 5447 / 5448 | Poland region (PL, LT, LV) |
+| `vehicle-registry` | 4100 | Mock external plate lookup API |
+| `setup` | – | One-shot: sync replication, subscriptions, seed (idempotent) |
+| `app` | 3000 | Express: regional router, 2PC coordinator, web UI |
+
+Every database is named `partbridge`. Superuser for inspection: `postgres` / `postgres`.
+
+## Checking replication (phase 1 gate)
+
+```bash
+docker compose exec fi-primary psql -U postgres -d partbridge -c "SELECT application_name, state, sync_state FROM pg_stat_replication"
+docker compose exec pl-replica psql -U postgres -d partbridge -c "SELECT count(*) FROM part"
+curl http://localhost:3000/api/status
+```
+
+Expected: `fi_replica | streaming | sync` in every region and the same part count in every region.
+
+## Demo accounts
+
+All passwords: `demo1234`.
+
+| Email | Role | Region |
+| --- | --- | --- |
+| workshop@tampere-auto.fi | repair shop (Workshop Tampere Oy) | FI |
+| mikko@example.fi | private buyer | FI |
+| anna@example.se | private buyer (Stockholm) | SE |
+| sales@balticautoparts.pl | seller, dismantler in Poznań | PL |
+| myynti@varaosacenter.fi | seller | FI |
+| cs.fi@partbridge.eu | customer service | FI |
+| admin@partbridge.eu | administrator | FI |
+
+Showcase plate: `ABC-123` (FI) = Volkswagen Golf VII 1.6 TDI 2015, engine CXXB.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `docker-compose.yml` | All containers |
+| `db/sql/` | Schemas: catalog tables, regional schema, roles, grants and row-level security |
+| `db/primary/init.sh`, `db/catalog/init.sh` | Init scripts of the primaries and the catalog master |
+| `db/replica/entrypoint.sh` | Replica bootstrap with `pg_basebackup` |
+| `app/src/db/router.js` | Regional router: the only place that opens database connections |
+| `app/src/setup/` | One-shot setup job |
+| `app/src/seed/` | Deterministic mock-data generator |
+| `app/src/registry/` | Mock vehicle registry |
+| `seed-data/` | Mock-data content (JSON), maintained by the team |
+
+## Mock data
+
+The generator (`app/src/seed/`) uses a seeded PRNG, so every install gets the same data. All content
+(vehicle models, part categories, names, cities, seller name parts, exchange rates, showcase rows) is read from
+`seed-data/*.json`; every file starts with a `_format` key that describes its structure.
+Preview the volumes without databases: `cd app && npm install && npm run seed:dry`.
+
+| Data | Volume |
+| --- | --- |
+| Vehicle models (one row per engine) | 77 |
+| Parts / compatibility rows | ~3 300 / ~11 300 |
+| Sellers / warehouses | 185 / ~270 |
+| Listings with stock | ~45 000 |
+| Buyers | ~5 500 |
+| Orders (90 days, ~30 % cross-region) | 5 000, plus ~6 000 seller orders and payouts |
+| Reviews | 6 000 |
+| Registry plates | 250 per country |
+
+## Third-party software
+
+| Component | Use | License |
+| --- | --- | --- |
+| [PostgreSQL 16](https://www.postgresql.org/) (`postgres:16` image) | databases, replication, 2PC | PostgreSQL License |
+| [Node.js 22](https://nodejs.org/) (`node:22-slim` image) | runtime | MIT |
+| [express](https://expressjs.com/) | HTTP server | MIT |
+| [pg](https://node-postgres.com/) | PostgreSQL client | MIT |
+| [bcryptjs](https://github.com/dcodeIO/bcrypt.js) | password hashing | MIT |
+| [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) | login tokens | MIT |
+| [csv-parse](https://csv.js.org/parse/) | CSV import | MIT |
+
+## Production-only features (not in the prototype)
+
+TLS everywhere, OAuth 2.0 / OpenID Connect with MFA, disk and backup encryption, Patroni + etcd automatic
+failover, Redis cache, Kafka for ERP stock updates, OpenSearch, object storage for images.
+
