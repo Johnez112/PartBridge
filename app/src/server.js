@@ -14,6 +14,7 @@ import { vehiclesRouter, searchRouter } from './routes/vehicles.js';
 import { cartRouter } from './routes/cart.js';
 import { checkoutRouter, ordersRouter } from './routes/orders.js';
 import { adminRouter } from './routes/admin.js';
+import { sellerRouter } from './routes/seller.js';
 import { startBackgroundJobs } from './services/jobs.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -27,6 +28,7 @@ app.use('/api/search', searchRouter);
 app.use('/api/cart', cartRouter);
 app.use('/api/checkout', checkoutRouter);
 app.use('/api/orders', ordersRouter);
+app.use('/api/seller', sellerRouter);
 app.use('/api/admin', adminRouter);
 
 app.use('/api', (req, res) => res.status(404).json({ error: `No API route ${req.method} ${req.originalUrl}` }));
