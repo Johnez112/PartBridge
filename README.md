@@ -12,6 +12,7 @@ coordinates cross-region orders with two-phase commit.
 ## Quick start
 
 Requirements: Docker Desktop (with WSL 2 on Windows). Nothing else needs to be installed.
+Step-by-step guide for the team (in Finnish): [docs/OHJE-RYHMALLE.md](docs/OHJE-RYHMALLE.md).
 
 ```bash
 docker compose up --build
