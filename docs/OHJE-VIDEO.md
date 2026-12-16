@@ -5,6 +5,8 @@ painottuu backend, joten noin puolet ajasta käytetään transaktioihin, repliko
 Jokaisessa kohdassa näytetään ensin käyttäjän näkymä ja sitten sama asia tietokantojen näkökulmasta
 sivun alalaidan violetista **Database activity** -paneelista.
 
+Mitä kussakin kohdassa kannattaa sanoa vaatimuksista: [RAKENNE-JA-VAATIMUKSET.md](RAKENNE-JA-VAATIMUKSET.md).
+
 Ennen kuvaamista järjestelmän pitää olla käynnissä kuvaajan koneella ([OHJE-RYHMALLE.md](OHJE-RYHMALLE.md)).
 
 ## Rakenne ja aikataulu

@@ -1,6 +1,6 @@
 # PartBridge – ohje ryhmäläisille
 
-Videon käsikirjoitus ja kuvausohje: [OHJE-VIDEO.md](OHJE-VIDEO.md).
+Videon käsikirjoitus ja kuvausohje: [OHJE-VIDEO.md](OHJE-VIDEO.md). Rakenne ja kurssin vaatimukset (mitä videolla kannattaa sanoa): [RAKENNE-JA-VAATIMUKSET.md](RAKENNE-JA-VAATIMUKSET.md).
 
 Tällä ohjeella saat koko PartBridge-prototyypin pyörimään omalla koneellasi: 9 tietokantaa, sovelluksen
 ja käyttöliittymän. Mitään muuta kuin Dockeria ja Gitiä ei tarvitse asentaa. Aikaa kuluu ensimmäisellä
