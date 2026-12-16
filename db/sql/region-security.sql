@@ -227,6 +227,21 @@ $$;
 REVOKE ALL ON FUNCTION auth_lookup(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION auth_lookup(text) TO pb_app;
 
+-- ---------------------------------------------------------------- ERP API keys
+
+ALTER TABLE erp_api_key ENABLE ROW LEVEL SECURITY;  -- no policies and no grants: unreadable for pb_app
+
+/**
+ * Returns the seller that owns an ERP API key (by SHA-256 hash) and records its use,
+ * or NULL for an unknown key. SECURITY DEFINER: the key table itself stays hidden.
+ */
+CREATE FUNCTION erp_key_seller(p_key_hash text) RETURNS bigint
+LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = public, pg_temp AS $$
+  UPDATE erp_api_key SET last_used_at = now() WHERE key_hash = p_key_hash RETURNING seller_id
+$$;
+REVOKE ALL ON FUNCTION erp_key_seller(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION erp_key_seller(text) TO pb_app;
+
 -- ---------------------------------------------------------------- append-only audit log
 
 /** Trigger function that rejects every change to audit_log except INSERT. */

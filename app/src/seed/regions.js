@@ -4,6 +4,7 @@
  * Every row gets a regional id (region_no * 10^9 + sequence) and goes to the region that
  * owns it: buyer data to the buyer's home region, seller data to the seller's region.
  */
+import { createHash } from 'node:crypto';
 import { weightedSampler } from './prng.js';
 import { normalizeOe } from '../lib/oe.js';
 import { convert, rateBetween, roundMoney, vatIncluded } from '../lib/money.js';
@@ -12,7 +13,7 @@ import { buyerRef } from '../lib/pseudonym.js';
 import { REGIONS, REGION_CODES, COMMISSION_RATE } from '../config.js';
 
 const DAY = 24 * 3600 * 1000;
-const TABLES = ['seller', 'warehouse', 'listing', 'stock', 'review', 'buyer', 'buyer_private', 'app_user',
+const TABLES = ['seller', 'erp_api_key', 'warehouse', 'listing', 'stock', 'review', 'buyer', 'buyer_private', 'app_user',
   'customer_order', 'order_line', 'payment', 'delivery', 'seller_order', 'seller_order_line', 'payout'];
 
 /**
@@ -187,6 +188,16 @@ export function buildRegions(data, catalog, rng, opts) {
       usedNames.add(company);
       addSeller({ company, country, city: city.name, type, businessId: `${country}${rng.int(10000000, 99999999)}` });
     }
+  }
+
+  // ERP integration users: one API key per showcase seller (only the hash is stored).
+  for (const k of data.showcase.erpKeys || []) {
+    const seller = sellerByKey.get(k.seller);
+    if (!seller) throw new Error(`showcase erpKeys: unknown seller ${k.seller}`);
+    regions[seller.region].erp_api_key.push({
+      key_id: newId(seller.region), seller_id: seller.seller_id,
+      key_hash: createHash('sha256').update(k.key).digest('hex'), label: 'Demo ERP key', created_at: now,
+    });
   }
 
   // ------------------------------------------------------------ listings and stock

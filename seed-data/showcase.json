@@ -1,5 +1,5 @@
 {
-  "_format": "Fixed data that matches the Part 1 mockups. parts: catalog parts with a fixed OE number (display form; the normalised form is derived); fits is one of platforms, engines (codes) or models ('Make Model Generation'). A showcase part with the same name and scope as a generated part replaces it. sellers: fixed sellers (counted inside the per-country totals). listings: fixed listings, price in the seller's currency. accounts: demo users, all with the same password. plates: registry entries that always exist.",
+  "_format": "Fixed data that matches the Part 1 mockups. parts: catalog parts with a fixed OE number (display form; the normalised form is derived); fits is one of platforms, engines (codes) or models ('Make Model Generation'). A showcase part with the same name and scope as a generated part replaces it. sellers: fixed sellers (counted inside the per-country totals). listings: fixed listings, price in the seller's currency. accounts: demo users, all with the same password. plates: registry entries that always exist. erpKeys: demo API keys of ERP integration users (key prefix pb_<REGION>_).",
   "password": "demo1234",
   "parts": [
     { "oe": "5Q0615123", "name": "Brake caliper, front left", "category": "Brakes", "manufacturer": "Volkswagen", "fits": { "platforms": ["VAG-MQB"] } },
@@ -36,6 +36,10 @@
     { "email": "myynti@varaosacenter.fi", "role": "seller", "seller": "varaosa", "name": "Sanna Laine" },
     { "email": "cs.fi@partbridge.eu", "role": "customer_service", "country": "FI", "name": "Laura Koskinen" },
     { "email": "admin@partbridge.eu", "role": "admin", "country": "FI", "name": "Antti Korhonen" }
+  ],
+  "erpKeys": [
+    { "seller": "baltic", "key": "pb_PL_baltic_demo_7f3c9e2a" },
+    { "seller": "varaosa", "key": "pb_FI_varaosa_demo_2b81d4c6" }
   ],
   "plates": [
     { "country": "FI", "plate": "ABC-123", "model": "Volkswagen Golf VII", "engine": "CXXB", "year": 2015 },

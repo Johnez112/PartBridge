@@ -84,6 +84,18 @@ CREATE TABLE warehouse (
 );
 CREATE INDEX warehouse_seller_idx ON warehouse (seller_id);
 
+-- API keys of ERP integration users (Part 1 section 5.1). A key can only update the stock
+-- and prices of one seller; only its SHA-256 hash is stored. pb_app has no access to this
+-- table; keys are checked with the SECURITY DEFINER function erp_key_seller().
+CREATE TABLE erp_api_key (
+  key_id       bigint PRIMARY KEY DEFAULT nextval('pb_id_seq'),
+  seller_id    bigint NOT NULL REFERENCES seller (seller_id),
+  key_hash     text   NOT NULL UNIQUE,
+  label        text,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  last_used_at timestamptz
+);
+
 -- A seller's offer of a catalog part. part_id refers to the local catalog copy (no FK).
 CREATE TABLE listing (
   listing_id      bigint PRIMARY KEY DEFAULT nextval('pb_id_seq'),

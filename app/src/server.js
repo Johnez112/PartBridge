@@ -15,6 +15,7 @@ import { cartRouter } from './routes/cart.js';
 import { checkoutRouter, ordersRouter } from './routes/orders.js';
 import { adminRouter } from './routes/admin.js';
 import { sellerRouter } from './routes/seller.js';
+import { erpRouter } from './routes/erp.js';
 import { startHealthMonitor } from './services/health.js';
 import { startBackgroundJobs } from './services/jobs.js';
 
@@ -31,6 +32,7 @@ app.use('/api/checkout', checkoutRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/seller', sellerRouter);
 app.use('/api/admin', adminRouter);
+app.use('/api/erp', erpRouter);
 
 app.use('/api', (req, res) => res.status(404).json({ error: `No API route ${req.method} ${req.originalUrl}` }));
 // no-cache: the browser revalidates the ES modules on every load (no stale UI after a rebuild).

@@ -7,7 +7,7 @@ with four regional PostgreSQL clusters (primary + synchronous streaming replica)
 to every region with logical replication, and a Node.js application that routes queries to regions and
 coordinates cross-region orders with two-phase commit.
 
-> Status: phase 2 (scenarios and web UI). Failure handling and polish follow in phase 3.
+> Status: code complete (phases 0–3). Phase 4 (video and submission) is done by the team.
 
 ## Quick start
 
@@ -82,6 +82,34 @@ After a promotion the old primary is stale. Reset the whole system with `docker 
 
 JSDoc coverage check (every function has a description, `@param` and `@returns`): `node app/scripts/check-jsdoc.js`.
 
+## Sharing the running system with teammates
+
+The databases run on one machine, but teammates can use the web UI through a free Cloudflare quick tunnel
+(no account, nothing to install besides Docker):
+
+```bash
+docker compose --profile share up -d tunnel
+docker compose logs tunnel        # look for https://<random-words>.trycloudflare.com
+```
+
+Send that link to the team. Anyone who has it can log in with the demo accounts, so stop the tunnel after
+testing with `docker compose stop tunnel`. The link changes every time the tunnel starts.
+
+## ERP integration API (optional, Part 1 section 5.1)
+
+A seller's inventory system updates stock and prices with an API key. The key prefix names the seller's region;
+the key works only for its own seller (row-level security with role `erp`) and cannot read customer data.
+Only the SHA-256 hash of a key is stored (`erp_api_key`, readable only through a `SECURITY DEFINER` function).
+
+```bash
+curl -X PUT http://localhost:3000/api/erp/v1/stock \
+  -H "content-type: application/json" -H "X-Api-Key: pb_PL_baltic_demo_7f3c9e2a" \
+  -d '{"items":[{"sku":"BAP-10421","quantity":2,"price":199}]}'
+```
+
+Demo keys: `pb_PL_baltic_demo_7f3c9e2a` (Baltic Auto Parts), `pb_FI_varaosa_demo_2b81d4c6` (Varaosa Center).
+A SKU of another seller is reported in `unknownSkus` and left unchanged.
+
 ## Demo accounts
 
 All passwords: `demo1234`.
@@ -110,6 +138,11 @@ Showcase plate: `ABC-123` (FI) = Volkswagen Golf VII 1.6 TDI 2015, engine CXXB.
 | `app/src/setup/` | One-shot setup job |
 | `app/src/seed/` | Deterministic mock-data generator |
 | `app/src/registry/` | Mock vehicle registry |
+| `app/src/services/twopc.js` | 2PC coordinator, decision log, recovery |
+| `app/src/services/health.js` | Health monitor (sync/async switching) |
+| `app/src/routes/` | HTTP API (auth, search, cart, checkout, orders, seller, admin, ERP) |
+| `app/public/` | Single-page frontend (vanilla JS modules, no build step) |
+| `app/scripts/` | `race-demo.js`, `check-jsdoc.js` |
 | `seed-data/` | Mock-data content (JSON), maintained by the team |
 
 ## Mock data

@@ -229,6 +229,19 @@ services:
       setup: { condition: service_completed_successfully }
       vehicle-registry: { condition: service_started }
 
+  # Optional: share the running app with teammates over the internet through a
+  # Cloudflare quick tunnel (free, no account). Not started by default:
+  #   docker compose --profile share up -d tunnel
+  #   docker compose logs tunnel        -> prints https://<random>.trycloudflare.com
+  # Anyone with the link can use the demo accounts. Stop it with: docker compose stop tunnel
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "--url", "http://app:3000"]
+    profiles: ["share"]
+    restart: unless-stopped
+    depends_on:
+      app: { condition: service_started }
+
 volumes:
   catalog-data:
   fi-primary-data:
