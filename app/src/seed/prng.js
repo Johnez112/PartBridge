@@ -1,6 +1,8 @@
 /**
  * Seeded pseudo-random number generator (mulberry32) and helpers, so that every install
  * generates exactly the same mock data.
+ * The next() function is the Mulberry32 algorithm by Tommy Ettinger (public domain):
+ * https://gist.github.com/tommyettinger/46a874533244883189143505d203312c
  */
 
 /**

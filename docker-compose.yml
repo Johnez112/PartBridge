@@ -242,6 +242,18 @@ services:
     depends_on:
       app: { condition: service_started }
 
+  # Optional: permanent address with a named tunnel from your Cloudflare account (see README).
+  #   TUNNEL_TOKEN=<token> docker compose --profile share-named up -d tunnel-named
+  tunnel-named:
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    profiles: ["share-named"]
+    restart: unless-stopped
+    depends_on:
+      app: { condition: service_started }
+
 volumes:
   catalog-data:
   fi-primary-data:

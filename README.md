@@ -95,6 +95,18 @@ docker compose logs tunnel        # look for https://<random-words>.trycloudflar
 Send that link to the team. Anyone who has it can log in with the demo accounts, so stop the tunnel after
 testing with `docker compose stop tunnel`. The link changes every time the tunnel starts.
 
+**Permanent address (optional).** With a domain on your Cloudflare account, create a named tunnel in the
+Cloudflare dashboard (Zero Trust → Networks → Tunnels → *Create a tunnel* → Cloudflared), add a public
+hostname such as `partbridge.example.com` pointing to the service `http://app:3000`, copy the tunnel token and run:
+
+```bash
+TUNNEL_TOKEN=<token> docker compose --profile share-named up -d tunnel-named
+```
+
+(PowerShell: `$env:TUNNEL_TOKEN="<token>"; docker compose --profile share-named up -d tunnel-named`.)
+Cloudflare Workers / Pages cannot run this app: the Express server must reach the nine databases on the
+host machine, so the whole app stays in Docker and Cloudflare only forwards the traffic.
+
 ## ERP integration API (optional, Part 1 section 5.1)
 
 A seller's inventory system updates stock and prices with an API key. The key prefix names the seller's region;
@@ -174,6 +186,14 @@ Preview the volumes without databases: `cd app && npm install && npm run seed:dr
 | [bcryptjs](https://github.com/dcodeIO/bcrypt.js) | password hashing | MIT |
 | [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) | login tokens | MIT |
 | [csv-parse](https://csv.js.org/parse/) | CSV import | MIT |
+| [cloudflared](https://github.com/cloudflare/cloudflared) (`cloudflare/cloudflared` image) | optional tunnel for sharing the demo | Apache-2.0 |
+
+Algorithms taken from elsewhere:
+
+| Algorithm | Where | Source |
+| --- | --- | --- |
+| Mulberry32 pseudo-random number generator (the `next()` function) | `app/src/seed/prng.js` | Tommy Ettinger, public domain, <https://gist.github.com/tommyettinger/46a874533244883189143505d203312c> |
+| Fisher–Yates shuffle | `app/src/seed/prng.js` | R. A. Fisher and F. Yates (1938); D. Knuth, *The Art of Computer Programming*, vol. 2 |
 
 ## Production-only features (not in the prototype)
 
