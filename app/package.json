@@ -10,7 +10,9 @@
     "start": "node src/server.js",
     "setup": "node src/setup/index.js",
     "registry": "node src/registry/server.js",
-    "seed:dry": "node src/seed/index.js --dry"
+    "seed:dry": "node src/seed/index.js --dry",
+    "test": "node --experimental-test-module-mocks --test \"test/unit/*.test.js\"",
+    "test:integration": "node --test \"test/integration/*.test.js\""
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
